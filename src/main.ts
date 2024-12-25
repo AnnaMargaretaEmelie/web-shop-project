@@ -1,10 +1,5 @@
-const showDropdownMenu = () => {
-  document.getElementById("dropdown-menu")?.classList.remove("hidden");
-};
+import { hideDropdownMenu, showDropdownMenu } from "./helpers/showAndHideDropdown";
 
-const hideDropdownMenu = () => {
-  document.getElementById("dropdown-menu")?.classList.add("hidden");
-};
 
 document.getElementById("product-button")?.addEventListener("mouseenter", showDropdownMenu);
 document.getElementById("product-button")?.addEventListener("mouseleave", () => {

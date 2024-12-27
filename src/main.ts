@@ -1,10 +1,7 @@
-const showDropdownMenu = () => {
-  document.getElementById('dropdown-menu')?.classList.remove('hidden');
-};
-
-const hideDropdownMenu = () => {
-  document.getElementById('dropdown-menu')?.classList.add('hidden');
-};
+import {
+  hideDropdownMenu,
+  showDropdownMenu,
+} from './helpers/showAndHideDropdown';
 
 document
   .getElementById('product-button')

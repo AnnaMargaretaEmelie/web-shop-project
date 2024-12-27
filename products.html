@@ -4,15 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/src/style.css" />
+    <script src="/src/main.ts" defer></script>
     <title>WebshopG8-products</title>
   </head>
   <body>
     <div id="product-app" class="w-full h-screen">
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
-      <div class="col-span-5 bg-red-500 ">1</div>
-      <div class="col-span-5 row-span-8 row-start-2 bg-yellow-400">2 
+        <div class="col-span-5 bg-red-500">1</div>
+        <div
+          class="col-span-5 row-span-8 row-start-2 border overflow-auto px-8 bg-slate-100"
+        >
+          <button class="border border-black fixed mt-1 left-2 px-2">
+            Filter
+          </button>
+          <div
+            id="card-container"
+            class="grid grid-cols-1 md:grid-cols-3 2xl:grid-cols-4 p-8 gap-4 mt-1 justify-items-center items-center"
+          ></div>
+        </div>
+        <div class="col-span-5 row-start-10 bg-purple-500">3</div>
       </div>
-      <div class="col-span-5 row-start-10 bg-purple-500">3</div>
     </div>
   </body>
 </html>

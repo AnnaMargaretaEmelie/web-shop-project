@@ -11,25 +11,33 @@
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
       <div class="col-span-5 bg-red-500 ">1</div>
       <div class="col-span-5 row-span-8 row-start-2 bg-stone-200 flex justify-center">
-      <div class="bg-stone-300 w-2/3">Container
+      <div class="bg-stone-300 w-2/3">
         <div class="bg-stone-100 my-10">Order summary</div>
         <div class="bg-stone-100 m-5">
           <h2 class="mt-10 text-xl">Your information</h2>
-        <form class="m-5">
-          <input type="text" placeholder="First Name" class="m-3 p-3 w-80">
-          <input type="text" placeholder="Last Name" class="m-3 p-3 w-80"><br>
-          <input type="text" placeholder="Shipping street" class="m-3 p-3 w-3/4"><br>
-          <input type="number" placeholder="Postcode" class="m-3 p-3 w-80">
-          <input type="text" placeholder="City" class="m-3 p-3 w-80">
-          <input type="email" placeholder="E-mail" class="m-3 p-3 w-80">
-          <input type="number" placeholder="Phone" class="m-3 p-3 w-80"><br><h2 class="mt-10 text-xl">Payment</h2>
-          <input type="number" placeholder="Card Number" class="m-3 p-3 w-80">
-          <input type="text" placeholder="Cardholder Name" class="m-3 p-3 w-80"><br>
-          <input type="number" placeholder="Exp Month" class="ml-3 mt-3 mr-3 p-3 w-36"> 
-          <input type="number" placeholder="Exp Year" class="ml-3 mt-3 mr-3 p-3 w-36">
-          <input type="number" placeholder="Card Code" class="m-3 p-3 w-32"><br>
-          <input type="submit" class="m-3 p-3 mb-10 w-36 bg-stone-400">
-        </form></div>
+          <form class="grid gap-4 m-5">
+            <div class="grid grid-cols-2 gap-4">
+              <input type="text" placeholder="First Name" class="p-3 w-full">
+              <input type="text" placeholder="Last Name" class="p-3 w-full">
+            </div>
+            <input type="text" placeholder="Shipping street" class="p-3 w-full">
+            <div class="grid grid-cols-2 gap-4">
+              <input type="number" placeholder="Postcode" class="p-3 w-full">
+              <input type="text" placeholder="City" class="p-3 w-full">
+            </div>
+            <input type="email" placeholder="E-mail" class="p-3 w-full">
+            <input type="number" placeholder="Phone" class="p-3 w-full">
+            <h2 class="mt-10 text-xl">Payment</h2>
+            <input type="number" placeholder="Card Number" class="p-3 w-full">
+            <input type="text" placeholder="Cardholder Name" class="p-3 w-full">
+            <div class="grid grid-cols-3 gap-4">
+              <input type="number" placeholder="Exp Month" class="p-3 w-full"> 
+              <input type="number" placeholder="Exp Year" class="p-3 w-full">
+              <input type="number" placeholder="Card Code" class="p-3 w-full">
+            </div>
+            <input type="submit" class="p-3 mb-10 w-36 bg-stone-400">
+          </form>
+        </div>
       </div>
       </div>
       <!-- <div class="col-span-5 row-start-10 bg-purple-500">3</div> -->

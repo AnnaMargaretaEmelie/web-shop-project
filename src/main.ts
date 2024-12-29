@@ -71,3 +71,34 @@ for (let i = 0; i < 10; i++) {
     )
   );
 }
+
+//#region CheckoutForm
+const form = document.getElementById("checkoutForm") as HTMLFormElement;
+if (form.checkValidity()) {
+  console.log("Correct!")
+
+} else {
+  console.log("Incorrect!");
+
+  const invalidFields = form.querySelectorAll(":invalid");
+  invalidFields.forEach((field) => {
+    const input = field as HTMLInputElement;
+    input.classList.add("border-red-500");
+    console.log(`Ogiltigt fält: ${input.name || input.placeholder}`);
+  })
+  
+  
+}
+form.addEventListener("submit", (e)=> {
+  e.preventDefault();
+
+  if (form.checkValidity()) {
+
+
+  } else {
+
+
+  }
+});
+
+//#endregion

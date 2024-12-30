@@ -74,31 +74,37 @@ for (let i = 0; i < 10; i++) {
 
 //#region CheckoutForm
 const form = document.getElementById("checkoutForm") as HTMLFormElement;
-if (form.checkValidity()) {
-  console.log("Correct!")
 
-} else {
-  console.log("Incorrect!");
-
-  const invalidFields = form.querySelectorAll(":invalid");
-  invalidFields.forEach((field) => {
-    const input = field as HTMLInputElement;
-    input.classList.add("border-red-500");
-    console.log(`Ogiltigt fält: ${input.name || input.placeholder}`);
-  })
-  
-  
-}
 form.addEventListener("submit", (e)=> {
   e.preventDefault();
 
+  const invalidFields = form.querySelectorAll(":invalid");
+  const allFields = form.querySelectorAll("input, select");
+
+  allFields.forEach((field)=> {
+    const inputField = field as HTMLInputElement;
+    inputField.classList.remove("border-red-500");
+    const error = inputField.nextElementSibling;
+    if (error && error.classList.contains("error-message")) {
+      error.remove();
+    }
+  });
+
+  invalidFields.forEach((field) => {
+    const inputField = field as HTMLInputElement;
+    inputField.classList.add("border-red-500");
+
+    const errorMessage = document.createElement("div");
+    errorMessage.textContent = inputField.validationMessage;
+    errorMessage.classList.add("error-message", "text-red-500", "text-sm");
+    inputField.parentNode?.appendChild(errorMessage);
+  });
+
   if (form.checkValidity()) {
-
-
+    console.log("Form is valid! Sending data...");
+    alert("Thank you for your order");
   } else {
-
-
-  }
+    console.log("Form has errors.")
+  };
 });
-
 //#endregion

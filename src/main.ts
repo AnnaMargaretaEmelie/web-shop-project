@@ -57,6 +57,56 @@ const createProduct = (product: ProductItem[]) => {
     <div class="w-full pl-2">${product.price || 'Price'} kr </div>
   `;
     document.getElementById('card-container')?.appendChild(productCard);
+    productCard.addEventListener('click', () => {
+      const productModal = document.createElement('div');
+      productModal.classList.add(
+        'fixed',
+        'top-0',
+        'left-0',
+        'w-full',
+        'h-full',
+        'bg-black/50',
+        'flex',
+        'justify-center',
+        'items-center',
+        'z-50'
+      );
+      productModal.innerHTML = `
+      <div class="bg-white p-4 rounded-lg max-w-72 md:max-w-[900px]  max-h-[650px] md:max-h-[950px]">
+        <img src="${product.image}" alt="image of ${
+        product.title
+      }" class="max-h-60 md:max-h-[600px]  w-full" /> 
+        <div class="border-b border-black/10 shadow-md w-full pl-2">${
+          product.title || 'Title'
+        }</div>
+        <div class="w-full pl-2">${product.category || 'Category'}</div>
+        <div class="w-full pl-2 my-1.5 max-h-44 md:max-h-full overflow-scroll md:overflow-visible">${
+          product.description || 'Description'
+        }</div>
+        <div class="w-full pl-2">${product.price || 'Price'} kr </div>
+        <button  class="bg-orange-500 text-slate-50 p-2 rounded-lg mt-2">Add to cart</button>
+        <button  class="bg-red-500 text-slate-50 p-2 rounded-lg mt-2">Close</button>
+      </div>
+    `;
+      document.body.appendChild(productModal);
+      productModal.addEventListener('click', (e) => {
+        if (e.target === productModal) {
+          productModal.remove();
+        }
+      });
+      productModal
+        .querySelector('.bg-red-500')
+        ?.addEventListener('click', () => {
+          productModal.remove();
+        });
+
+      productModal
+        .querySelector('.bg-orange-500')
+        ?.addEventListener('click', () => {
+          alert('Product added to cart');
+          productModal.remove();
+        });
+    });
   });
 };
 getProductData.then((products) => {
@@ -66,7 +116,7 @@ getProductData.then((products) => {
 //#region CheckoutForm
 const form = document.getElementById('checkoutForm') as HTMLFormElement;
 
-form.addEventListener('submit', (e) => {
+form?.addEventListener('submit', (e) => {
   e.preventDefault();
 
   const invalidFields = form.querySelectorAll(':invalid');

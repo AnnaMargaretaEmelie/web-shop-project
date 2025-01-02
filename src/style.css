@@ -29,18 +29,17 @@
 }
 
 .overlay_active {
-  opacity: 1;
-  pointer-events: auto;
+  display: block;
 }
 
 .overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(255, 9, 9, 0.8);
-  opacity: 0;
+  background-color: rgba(8, 8, 8, 0.4);
+  backdrop-filter: blur(5px);
   pointer-events: none;
   transition: opacity 0.3s ease;
-  z-index: 110;
+  z-index: 90;
 }
 
 .side-panel {

@@ -3,6 +3,7 @@ import {
   showDropdownMenu,
 } from './helpers/showAndHideDropdown';
 import { ProductItem } from './data/models/product';
+import { CartItem } from './data/models/product';
 import { getProducts } from './data/services/productService';
 const getProductData = getProducts();
 document
@@ -167,3 +168,44 @@ form?.addEventListener('submit', (e) => {
   }
 });
 //#endregion
+
+//#region CartFunctions
+
+function saveCartToLocalStorage() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function loadCartFromLocalStorage() {
+  const storedCart = localStorage.getItem("cart");
+  return storedCart ? JSON.parse(storedCart) : [];
+}
+
+
+let products: ProductItem[] = [];
+let cart: CartItem[] = loadCartFromLocalStorage();
+
+function addItemToCart(productID: number) {
+  const product = products.find(p => p.id === productID);
+  if (!product) return;
+
+  const cartIndex = cart.findIndex(c => c.id === productID);
+  if (cartIndex > -1) {
+    cart[cartIndex].quantity++;
+  } else {
+    cart.push({ ...product, quantity: 1});
+  }
+  saveCartToLocalStorage();
+}
+
+function removeItemFromCart(productId: number) {
+  const itemIndex = cart.findIndex(item => item.id === productId);
+  if (itemIndex > -1) {
+    if (cart[itemIndex].quantity > 1) {
+      cart[itemIndex].quantity--;
+    } else {
+      cart.splice(itemIndex, 1);
+    }
+  }
+  saveCartToLocalStorage();
+}
+//#end region

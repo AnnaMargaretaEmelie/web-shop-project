@@ -6,3 +6,7 @@ export interface ProductItem {
   image: string;
   description: string;
 }
+
+export interface CartItem extends ProductItem {
+  quantity: number;
+}

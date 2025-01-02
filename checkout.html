@@ -12,9 +12,9 @@
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
         <div class="col-span-5 bg-red-500">1</div>
         <div
-          class="col-span-5 row-span-8 row-start-2 bg-stone-200 flex justify-center"
+          class="col-span-5 row-span-8 row-start-2 bg-stone-200 flex justify-center overflow-y-scroll"
         >
-          <div class="bg-stone-300 w-2/3">
+          <div class="bg-stone-300 md:w-2/3 drop-shadow-lg h-max">
             <div class="bg-stone-100 m-5 grid gap-4 grid-cols-7">
               <h2 class="mt-10 mb-5 text-xl col-span-7">Order summary</h2>
               <div class="w-full h-0.5 bg-stone-400 col-span-6"></div>
@@ -150,7 +150,33 @@
             </div>
           </div>
         </div>
-        <!-- <div class="col-span-5 row-start-10 bg-purple-500">3</div> -->
+        <footer
+          class="col-span-5 row-start-10 flex justify-around bg-stone-200"
+        >
+          <ul class="mt-1">
+            <h3>Shop</h3>
+            <li class="text-xs">
+              <a href="/products" class="hover:bg-stone-300">Men's clothing</a>
+            </li>
+            <li class="text-xs">
+              <a href="/products" class="hover:bg-stone-300"
+                >Women's clothing</a
+              >
+            </li>
+          </ul>
+          <ul class="mt-1">
+            <h3>Contact</h3>
+            <li class="text-xs">email@email.com</li>
+            <li class="text-xs">
+              <a href="/checkout.html" class="hover:bg-stone-300">Instagram</a>
+            </li>
+          </ul>
+          <ul class="mt-1">
+            <h3>Visit</h3>
+            <li class="text-xs">Adressvägen 1</li>
+            <li class="text-xs">123 45 Stockholm</li>
+          </ul>
+        </footer>
       </div>
     </div>
   </body>

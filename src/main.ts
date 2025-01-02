@@ -3,9 +3,10 @@ import {
   showDropdownMenu,
 } from './helpers/NavDropdownFunctions';
 import { openCart, hideCart } from './helpers/CartFunctions';
-import { ProductItem } from './data/models/product';
 import { getProducts } from './data/services/productService';
+import { createProduct } from './createProduct';
 import { redirectTo } from './helpers/redirectTo';
+import { ProductModal } from './data/models/productModal';
 const getProductData = getProducts();
 let itemCount = 1;
 export let productModalList: ProductModal[] = [];
@@ -55,32 +56,12 @@ document
 getProductData.then((products) => {
   createProduct(products);
 });
-
-document.getElementById('close-button')?.addEventListener('click', hideCart);
 document.getElementById('cart-button')?.addEventListener('click', openCart);
+document.getElementById('close-button')?.addEventListener('click', hideCart);
 
 document.getElementById('product-button')?.addEventListener('click', () => {
   redirectTo('products.html');
 });
-
-const overlay = document.getElementById('overlay');
-const slideover = document.getElementById('slideover');
-
-const openCart = () => {
-  //overlayen fungerar ej av okänd anledning men den får ligga här sålänge
-  overlay?.classList.add('overlay_active');
-  slideover?.classList.add('slideover_active');
-};
-
-const hideSlideOver = () => {
-  overlay?.classList.remove('overlay_active');
-  slideover?.classList.remove('slideover_active');
-};
-
-document.getElementById('cart-button')?.addEventListener('click', openCart);
-document
-  .getElementById('close-button')
-  ?.addEventListener('click', hideSlideOver);
 
 //#region CheckoutForm
 const form = document.getElementById('checkoutForm') as HTMLFormElement;

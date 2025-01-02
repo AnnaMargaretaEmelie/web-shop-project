@@ -5,6 +5,23 @@ import {
 import { ProductItem } from './data/models/product';
 import { getProducts } from './data/services/productService';
 const getProductData = getProducts();
+let itemCount = 1;
+const updateItemCountDisplay = () => {
+  const itemCountSpan = document.querySelector('#item-count');
+  if (itemCountSpan) {
+    itemCountSpan.textContent = itemCount.toString();
+  }
+};
+const incrementItemCount = () => {
+  itemCount++;
+  updateItemCountDisplay();
+};
+const decrementItemCount = () => {
+  if (itemCount > 1) {
+    itemCount--;
+    updateItemCountDisplay();
+  }
+};
 document
   .getElementById('product-button')
   ?.addEventListener('mouseenter', showDropdownMenu);
@@ -80,14 +97,37 @@ const createProduct = (product: ProductItem[]) => {
           product.title || 'Title'
         }</div>
         <div class="w-full pl-2">${product.category || 'Category'}</div>
-        <div class="w-full pl-2 my-1.5 max-h-44 md:max-h-full overflow-scroll md:overflow-visible">${
+        <div class="w-full pl-2 my-1.5 max-h-40 md:max-h-full overflow-scroll md:overflow-visible shadow-inner">${
           product.description || 'Description'
         }</div>
         <div class="w-full pl-2">${product.price || 'Price'} kr </div>
+        <div class="select-size flex" >
+            <input type="radio" name="s-size" id="small" checked/>
+            <input type="radio" name="s-size" id="medium" />
+            <input type="radio" name="s-size" id="large" />
+            <input type="radio" name="s-size" id="x-large" />
+            <input type="radio" name="s-size" id="xx-large" />
+            <label class="item-size-label" for="small">S</label>
+            <label class="item-size-label" for="medium">M</label>
+            <label class="item-size-label" for="large">L</label>
+            <label class="item-size-label" for="x-large">XL</label>
+            <label class="item-size-label" for="xx-large">XXL</label>
+        </div>
+        <button id="decrement-item-count-btn" class="text-2xl">-</button>
+        <span id="item-count" class="text-2xl">${itemCount}</span>
+        <button id="increment-item-count-btn" class="text-2xl">+</button>
+        
+
         <button  class="bg-orange-500 text-slate-50 p-2 rounded-lg mt-2">Add to cart</button>
         <button  class="bg-red-500 text-slate-50 p-2 rounded-lg mt-2">Close</button>
       </div>
     `;
+      productModal
+        .querySelector('#increment-item-count-btn')
+        ?.addEventListener('click', incrementItemCount);
+      productModal
+        .querySelector('#decrement-item-count-btn')
+        ?.addEventListener('click', decrementItemCount);
       document.body.appendChild(productModal);
       productModal.addEventListener('click', (e) => {
         if (e.target === productModal) {
@@ -113,23 +153,24 @@ getProductData.then((products) => {
   createProduct(products);
 });
 
+const overlay = document.getElementById('overlay');
+const slideover = document.getElementById('slideover');
 
-const overlay = document.getElementById('overlay')
-const slideover = document.getElementById('slideover')
-
-const openCart = () => { 
+const openCart = () => {
   //overlayen fungerar ej av okänd anledning men den får ligga här sålänge
-  overlay?.classList.add("overlay_active");
-  slideover?.classList.add("slideover_active");
-}
-
-const hideSlideOver = () => {
-overlay?.classList.remove("overlay_active");
-slideover?.classList.remove("slideover_active");
+  overlay?.classList.add('overlay_active');
+  slideover?.classList.add('slideover_active');
 };
 
-document.getElementById('cart-button')?.addEventListener('click', openCart)
-document.getElementById("close-button")?.addEventListener('click', hideSlideOver)
+const hideSlideOver = () => {
+  overlay?.classList.remove('overlay_active');
+  slideover?.classList.remove('slideover_active');
+};
+
+document.getElementById('cart-button')?.addEventListener('click', openCart);
+document
+  .getElementById('close-button')
+  ?.addEventListener('click', hideSlideOver);
 
 //#region CheckoutForm
 const form = document.getElementById('checkoutForm') as HTMLFormElement;

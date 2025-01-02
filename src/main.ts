@@ -113,6 +113,24 @@ getProductData.then((products) => {
   createProduct(products);
 });
 
+
+const overlay = document.getElementById('overlay')
+const slideover = document.getElementById('slideover')
+
+const openCart = () => { 
+  //overlayen fungerar ej av okänd anledning men den får ligga här sålänge
+  overlay?.classList.add("overlay_active");
+  slideover?.classList.add("slideover_active");
+}
+
+const hideSlideOver = () => {
+overlay?.classList.remove("overlay_active");
+slideover?.classList.remove("slideover_active");
+};
+
+document.getElementById('cart-button')?.addEventListener('click', openCart)
+document.getElementById("close-button")?.addEventListener('click', hideSlideOver)
+
 //#region CheckoutForm
 const form = document.getElementById('checkoutForm') as HTMLFormElement;
 

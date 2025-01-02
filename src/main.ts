@@ -208,4 +208,8 @@ function removeItemFromCart(productId: number) {
   }
   saveCartToLocalStorage();
 }
+
+function calculateCartTotal(): number {
+  return cart.reduce((total, item) => total + item.price * item.quantity, 0);
+}
 //#end region

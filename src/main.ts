@@ -93,7 +93,7 @@ const createProduct = (product: ProductItem[]) => {
       <div class="bg-white p-4 rounded-lg max-w-72 md:max-w-[900px]  max-h-[650px] md:max-h-[950px]">
         <img src="${product.image}" alt="image of ${
         product.title
-      }" class="max-h-60 md:max-h-[600px]  w-full" /> 
+      }" class="max-h-60 md:max-h-[550px]  w-full" /> 
         <div class="border-b border-black/10 shadow-md w-full pl-2">${
           product.title || 'Title'
         }</div>
@@ -132,12 +132,14 @@ const createProduct = (product: ProductItem[]) => {
       document.body.appendChild(productModal);
       productModal.addEventListener('click', (e) => {
         if (e.target === productModal) {
+          itemCount = 1;
           productModal.remove();
         }
       });
       productModal
         .querySelector('.bg-red-500')
         ?.addEventListener('click', () => {
+          itemCount = 1;
           productModal.remove();
         });
 
@@ -152,6 +154,7 @@ const createProduct = (product: ProductItem[]) => {
             quantity: itemCount,
             size: document.querySelector('input[name="s-size"]:checked')?.id,
           });
+          itemCount = 1;
           productModal.remove();
         });
     });

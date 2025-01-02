@@ -15,19 +15,19 @@
           <!--Lägg till dropdown-->
           <div class="relative ml-6">
             <div class="flex gap-1">
-            <button
-              type="button"
-              id="product-button"
-              aria-haspopup="true"
-              class="relative z-10"
-            >
-              Products
-            </button>
-            <img
-              src="/src/assets/arrow_down.svg"
-              alt="arrow down"
-              class="w-3"
-            />
+              <button
+                type="button"
+                id="product-button"
+                aria-haspopup="true"
+                class="relative z-10"
+              >
+                Products
+              </button>
+              <img
+                src="/src/assets/arrow_down.svg"
+                alt="arrow down"
+                class="w-3"
+              />
             </div>
 
             <div
@@ -55,7 +55,9 @@
               </div>
             </div>
           </div>
-          <a href="/index.html" class="mx-auto w-40"><img src="/src/assets/LOGO_webshopG8_Black.svg" alt="p" /></a>
+          <a href="/index.html" class="mx-auto w-40"
+            ><img src="/src/assets/LOGO_webshopG8_Black.svg" alt="p"
+          /></a>
           <!--Cart-->
           <button class="text-center mr-6" id="cart-button">
             <!--Lägg till en dropdown för varukorg-->
@@ -67,7 +69,7 @@
             /></a>
             <p>Shopping cart</p>
           </button>
-          
+
           <!--Overlay-->
           <!--Något funkar inte med denna-->
           <div id="overlay" class="overlay" aria-hidden="true"></div>
@@ -75,14 +77,11 @@
           <!--Sidepanel-->
           <div id="slideover" class="side-panel">
             <div class="flex items-center justify-between p-7">
-              <h2 class=" flex-grow text-center">Shopping cart</h2>
-              <button id="close-button">
-              ✖
-              </button>
+              <h2 class="flex-grow text-center">Shopping cart</h2>
+              <button id="close-button">✖</button>
             </div>
-            <hr class=" border-t border-black w-11/12 mx-auto">
+            <hr class="border-t border-black w-11/12 mx-auto" />
           </div>
-
         </nav>
 
         <div class="col-span-5 row-span-8 row-start-2 relative">
@@ -108,10 +107,16 @@
           <ul class="mt-1">
             <h3>Shop</h3>
             <li class="text-xs">
-              <a href="/products" class="hover:bg-stone-300">Men's clothing</a>
+              <a
+                href="/products?category=men's%20clothing"
+                class="hover:bg-stone-300"
+                >Men's clothing</a
+              >
             </li>
             <li class="text-xs">
-              <a href="/products" class="hover:bg-stone-300"
+              <a
+                href="/products?category=women's%20clothing"
+                class="hover:bg-stone-300"
                 >Women's clothing</a
               >
             </li>

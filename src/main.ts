@@ -6,6 +6,7 @@ import { ProductItem } from './data/models/product';
 import { getProducts } from './data/services/productService';
 const getProductData = getProducts();
 let itemCount = 1;
+let productModalList = [];
 const updateItemCountDisplay = () => {
   const itemCountSpan = document.querySelector('#item-count');
   if (itemCountSpan) {
@@ -143,7 +144,14 @@ const createProduct = (product: ProductItem[]) => {
       productModal
         .querySelector('.bg-orange-500')
         ?.addEventListener('click', () => {
-          alert('Product added to cart');
+          productModalList.push({
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            description: product.description,
+            quantity: itemCount,
+            size: document.querySelector('input[name="s-size"]:checked')?.id,
+          });
           productModal.remove();
         });
     });

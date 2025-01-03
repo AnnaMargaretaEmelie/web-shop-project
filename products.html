@@ -11,8 +11,6 @@
     <div id="product-app" class="w-full h-screen">
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
         <nav class="col-span-4 flex justify-between items-center p-4">
-          <!--Products-->
-          <!--Lägg till dropdown-->
           <div class="relative ml-6">
             <div class="flex gap-1">
               <button
@@ -38,7 +36,6 @@
               aria-labelledby="product-button"
             >
               <div class="py-1">
-                <!--Länka till women's clothing-->
                 <a
                   id="filter-btn-women"
                   href="/products?category=women's%20clothing"
@@ -46,7 +43,6 @@
                   role="menuitem"
                   >Women's clothing</a
                 >
-                <!--Länka till men's clothing-->
                 <a
                   id="filter-btn-men"
                   href="/products?category=men's%20clothing"
@@ -60,9 +56,7 @@
           <a href="/index.html" class="mx-auto w-40"
             ><img src="/src/assets/LOGO_webshopG8_Black.svg" alt="p"
           /></a>
-          <!--Cart-->
           <button class="text-center mr-6" id="cart-button">
-            <!--Lägg till en dropdown för varukorg-->
             <a href="#"
               ><img
                 src="src/assets/shopping_bag.svg"
@@ -72,17 +66,14 @@
             <p>Shopping cart</p>
           </button>
 
-          <!--Overlay-->
-          <!--Något funkar inte med denna-->
           <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
-
-          <!--Sidepanel-->
           <div id="slideover" class="side-panel">
             <div class="flex items-center justify-between p-7">
               <h2 class="flex-grow text-center">Shopping cart</h2>
               <button id="close-button">✖</button>
             </div>
             <hr class="border-t border-black w-11/12 mx-auto" />
+            <div id="cartElement-container"></div>
           </div>
         </nav>
         <div

@@ -1,18 +1,20 @@
+import { ProductItem } from "./data/models/product";
+import { CartItem } from "./data/models/product";
 import {
-  hideDropdownMenu,
-  showDropdownMenu,
-} from './helpers/showAndHideDropdown';
-import { ProductItem } from './data/models/product';
-import { CartItem } from './data/models/product';
-} from './helpers/NavDropdownFunctions';
-import { openCart, hideCart } from './helpers/CartFunctions';
-import { getProducts } from './data/services/productService';
-import { createProduct } from './createProduct';
-import { redirectTo } from './helpers/redirectTo';
-import { ProductModal } from './data/models/productModal';
+  showNavDropdown,
+  hideNavDropdown,
+} from "./helpers/NavDropdownFunctions";
+import { openCart, hideCart } from "./helpers/CartFunctions";
+import { getProducts } from "./data/services/productService";
+import { createProduct } from "./createProduct";
+import { redirectTo } from "./helpers/redirectTo";
+import { ProductModal } from "./data/models/productModal";
 const getProductData = getProducts();
 let itemCount = 1;
-export let productModalList: ProductModal[] = [];
+export let productModalList: ProductModal[] =
+  loadProductModalListFromLocalStorage();
+
+console.log(productModalList);
 
 export const setItemCount = (value: number) => {
   itemCount = value;
@@ -20,7 +22,7 @@ export const setItemCount = (value: number) => {
 };
 export const getItemCount = () => itemCount;
 const updateItemCountDisplay = () => {
-  const itemCountSpan = document.querySelector('#item-count');
+  const itemCountSpan = document.querySelector("#item-count");
   if (itemCountSpan) {
     itemCountSpan.textContent = itemCount.toString();
   }
@@ -37,113 +39,114 @@ export const decrementItemCount = () => {
   }
 };
 document
-  .getElementById('product-button')
-  ?.addEventListener('mouseenter', showDropdownMenu);
+  .getElementById("product-button")
+  ?.addEventListener("mouseenter", showNavDropdown);
 document
-  .getElementById('product-button')
-  ?.addEventListener('mouseleave', () => {
+  .getElementById("product-button")
+  ?.addEventListener("mouseleave", () => {
     setTimeout(() => {
-      if (!document.getElementById('dropdown-menu')?.matches(':hover')) {
-        hideDropdownMenu();
+      if (!document.getElementById("dropdown-menu")?.matches(":hover")) {
+        hideNavDropdown();
       }
     }, 300);
   });
 
 document
-  .getElementById('dropdown-menu')
-  ?.addEventListener('mouseenter', showDropdownMenu);
+  .getElementById("dropdown-menu")
+  ?.addEventListener("mouseenter", showNavDropdown);
 document
-  .getElementById('dropdown-menu')
-  ?.addEventListener('mouseleave', hideDropdownMenu);
+  .getElementById("dropdown-menu")
+  ?.addEventListener("mouseleave", hideNavDropdown);
 
 getProductData.then((products) => {
   createProduct(products);
 });
-document.getElementById('cart-button')?.addEventListener('click', openCart);
-document.getElementById('close-button')?.addEventListener('click', hideCart);
 
-document.getElementById('product-button')?.addEventListener('click', () => {
-  redirectTo('products.html');
+document.getElementById("product-button")?.addEventListener("click", () => {
+  redirectTo("products.html");
 });
 
 //#region CheckoutForm
-const form = document.getElementById('checkoutForm') as HTMLFormElement;
+const form = document.getElementById("checkoutForm") as HTMLFormElement;
 
-form?.addEventListener('submit', (e) => {
+form?.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const invalidFields = form.querySelectorAll(':invalid');
-  const allFields = form.querySelectorAll('input, select');
+  const invalidFields = form.querySelectorAll(":invalid");
+  const allFields = form.querySelectorAll("input, select");
 
   allFields.forEach((field) => {
     const inputField = field as HTMLInputElement;
-    inputField.classList.remove('border-red-500');
+    inputField.classList.remove("border-red-500");
     const error = inputField.nextElementSibling;
-    if (error && error.classList.contains('error-message')) {
+    if (error && error.classList.contains("error-message")) {
       error.remove();
     }
   });
 
   invalidFields.forEach((field) => {
     const inputField = field as HTMLInputElement;
-    inputField.classList.add('border-red-500');
+    inputField.classList.add("border-red-500");
 
-    const errorMessage = document.createElement('div');
+    const errorMessage = document.createElement("div");
     errorMessage.textContent = inputField.validationMessage;
-    errorMessage.classList.add('error-message', 'text-red-500', 'text-sm');
+    errorMessage.classList.add("error-message", "text-red-500", "text-sm");
     inputField.parentNode?.appendChild(errorMessage);
   });
 
   if (form.checkValidity()) {
-    console.log('Form is valid! Sending data...');
-    alert('Thank you for your order');
+    console.log("Form is valid! Sending data...");
+    alert("Thank you for your order");
   } else {
-    console.log('Form has errors.');
+    console.log("Form has errors.");
   }
 });
 //#endregion
 
 //#region CartFunctions
 
-function saveCartToLocalStorage() {
-  localStorage.setItem("cart", JSON.stringify(cart));
+document.getElementById("cart-button")?.addEventListener("click", openCart);
+document.getElementById("close-button")?.addEventListener("click", hideCart);
+
+function loadProductModalListFromLocalStorage() {
+  const storedProductModalList = localStorage.getItem("productModalList");
+  return storedProductModalList ? JSON.parse(storedProductModalList) : [];
 }
 
-function loadCartFromLocalStorage() {
-  const storedCart = localStorage.getItem("cart");
-  return storedCart ? JSON.parse(storedCart) : [];
+export function saveProductModalListToLocalStorage() {
+  console.log("saving to local storage", productModalList);
+  localStorage.setItem("productModalList", JSON.stringify(productModalList));
 }
 
+function createCartElement() {
+  const cartContainer = document.getElementById(
+    "cartElement-container"
+  ) as HTMLDivElement;
+  cartContainer.innerHTML = "";
 
-let products: ProductItem[] = [];
-let cart: CartItem[] = loadCartFromLocalStorage();
+  productModalList.forEach((product) => {
+    const productElement = document.createElement("div") as HTMLDivElement;
 
-function addItemToCart(productID: number) {
-  const product = products.find(p => p.id === productID);
-  if (!product) return;
+    productElement.innerHTML = `
+      <img src="${product.image}" alt="${product.title}" />
+      <h3>${product.title}</h3>
+      <p>$${product.price}</p>
+      <input type="number" id="item-count" name="quantity" value="${product.quantity}" min="1" class="w-12 text-center border-t border-b border-gray-300">
+      <p>Size:${product.size}</p>
+      <button id="close-button"> ✖ </button>
+      
+    `;
 
-  const cartIndex = cart.findIndex(c => c.id === productID);
-  if (cartIndex > -1) {
-    cart[cartIndex].quantity++;
-  } else {
-    cart.push({ ...product, quantity: 1});
-  }
-  saveCartToLocalStorage();
+    cartContainer.appendChild(productElement);
+    const itemCountInput = productElement.querySelector(
+      "#item-count"
+    ) as HTMLInputElement;
+    itemCountInput.addEventListener("change", () => {
+      product.quantity = itemCountInput.value;
+     
+    });
+  });
 }
 
-function removeItemFromCart(productId: number) {
-  const itemIndex = cart.findIndex(item => item.id === productId);
-  if (itemIndex > -1) {
-    if (cart[itemIndex].quantity > 1) {
-      cart[itemIndex].quantity--;
-    } else {
-      cart.splice(itemIndex, 1);
-    }
-  }
-  saveCartToLocalStorage();
-}
-
-function calculateCartTotal(): number {
-  return cart.reduce((total, item) => total + item.price * item.quantity, 0);
-}
+createCartElement();
 //#end region

@@ -14,9 +14,24 @@
         <div
           class="col-span-5 row-span-8 row-start-2 border overflow-auto px-8 bg-slate-100"
         >
-          <button class="border border-black fixed mt-1 left-2 px-2">
-            Filter
-          </button>
+          <div class="bg-stone-300 w-full flex justify-around shadow-md p-2">
+            <a
+              href="/products"
+              id="product-page-filter-all"
+              class="border-b border-r border-slate-400/50 w-full text-center hover:border-slate-500 hover:shadow-lg transition-all duration-300"
+              >All products</a
+            >
+            <a
+              href="/products?category=men's%20clothing"
+              class="border-l border-b border-r border-slate-400/50 w-full text-center hover:border-slate-500 hover:shadow-lg transition-all duration-300"
+              >Men's clothing</a
+            >
+            <a
+              href="/products?category=women's%20clothing"
+              class="border-l border-b border-slate-400/50 w-full text-center hover:border-slate-500 hover:shadow-lg transition-all duration-300"
+              >Women's clothing</a
+            >
+          </div>
           <div
             id="card-container"
             class="grid grid-cols-1 md:grid-cols-3 2xl:grid-cols-4 p-8 gap-4 mt-1 justify-items-center items-center"
@@ -29,10 +44,16 @@
           <ul class="mt-1">
             <h3>Shop</h3>
             <li class="text-xs">
-              <a href="/products" class="hover:bg-stone-300">Men's clothing</a>
+              <a
+                href="/products?category=men's%20clothing"
+                class="hover:bg-stone-300"
+                >Men's clothing</a
+              >
             </li>
             <li class="text-xs">
-              <a href="/products" class="hover:bg-stone-300"
+              <a
+                href="/products?category=women's%20clothing"
+                class="hover:bg-stone-300"
                 >Women's clothing</a
               >
             </li>

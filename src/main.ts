@@ -1,10 +1,9 @@
 import {
   hideDropdownMenu,
   showDropdownMenu,
-} from './helpers/showAndHideDropdown';
+} from './helpers/NavDropdownFunctions';
 import { ProductItem } from './data/models/product';
 import { CartItem } from './data/models/product';
-} from './helpers/NavDropdownFunctions';
 import { openCart, hideCart } from './helpers/CartFunctions';
 import { getProducts } from './data/services/productService';
 import { createProduct } from './createProduct';

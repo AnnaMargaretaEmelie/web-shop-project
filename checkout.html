@@ -10,7 +10,81 @@
   <body>
     <div id="checkout-app" class="w-full h-screen">
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
-        <div class="col-span-5 bg-red-500">1</div>
+        <nav class="col-span-4 flex justify-between items-center p-4">
+          <!--Products-->
+          <!--Lägg till dropdown-->
+          <div class="relative ml-6">
+            <div class="flex gap-1">
+              <button
+                type="button"
+                id="product-button"
+                aria-haspopup="true"
+                class="relative z-10"
+              >
+                Products
+              </button>
+              <img
+                src="/src/assets/arrow_down.svg"
+                alt="arrow down"
+                class="w-3"
+              />
+            </div>
+
+            <div
+              id="dropdown-menu"
+              class="origin-top-right absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden z-50"
+              role="menu"
+              aria-orientation="vertical"
+              aria-labelledby="product-button"
+            >
+              <div class="py-1">
+                <!--Länka till women's clothing-->
+                <a
+                  id="filter-btn-women"
+                  href="/products?category=women's%20clothing"
+                  class="text-gray-700 block px-4 py-2 text-sm hover:bg-gray-100"
+                  role="menuitem"
+                  >Women's clothing</a
+                >
+                <!--Länka till men's clothing-->
+                <a
+                  id="filter-btn-men"
+                  href="/products?category=men's%20clothing"
+                  class="text-gray-700 block px-4 py-2 text-sm hover:bg-gray-100"
+                  role="menuitem"
+                  >Men's clothing</a
+                >
+              </div>
+            </div>
+          </div>
+          <a href="/index.html" class="mx-auto w-40"
+            ><img src="/src/assets/LOGO_webshopG8_Black.svg" alt="p"
+          /></a>
+          <!--Cart-->
+          <button class="text-center mr-6" id="cart-button">
+            <!--Lägg till en dropdown för varukorg-->
+            <a href="#"
+              ><img
+                src="src/assets/shopping_bag.svg"
+                alt="Varukorg"
+                class="w-6 mx-auto"
+            /></a>
+            <p>Shopping cart</p>
+          </button>
+
+          <!--Overlay-->
+          <!--Något funkar inte med denna-->
+          <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
+
+          <!--Sidepanel-->
+          <div id="slideover" class="side-panel">
+            <div class="flex items-center justify-between p-7">
+              <h2 class="flex-grow text-center">Shopping cart</h2>
+              <button id="close-button">✖</button>
+            </div>
+            <hr class="border-t border-black w-11/12 mx-auto" />
+          </div>
+        </nav>
         <div
           class="col-span-5 row-span-8 row-start-2 bg-stone-200 flex justify-center overflow-y-scroll"
         >

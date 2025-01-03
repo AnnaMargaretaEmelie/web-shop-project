@@ -9,6 +9,8 @@ import { getProducts } from "./data/services/productService";
 import { createProduct } from "./createProduct";
 import { redirectTo } from "./helpers/redirectTo";
 import { ProductModal } from "./data/models/productModal";
+
+
 const getProductData = getProducts();
 let itemCount = 1;
 export let productModalList: ProductModal[] =

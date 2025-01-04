@@ -3,6 +3,7 @@ export interface ProductModal {
   title: string;
   price: number;
   description: string;
+  image: string;
   quantity: string;
   size: string;
 }

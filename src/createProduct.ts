@@ -7,6 +7,7 @@ import {
   getItemCount,
 } from './main';
 import { ProductModal } from './data/models/productModal';
+import { saveProductModalListToLocalStorage } from './main';
 
 export const createProduct = (product: ProductItem[]) => {
   product?.forEach((product) => {
@@ -84,7 +85,7 @@ export const createProduct = (product: ProductItem[]) => {
         <button id="increment-item-count-btn" class="text-2xl">+</button>
         
 
-        <button  class="bg-orange-500 text-slate-50 p-2 rounded-lg mt-2">Add to cart</button>
+        <button  class="bg-orange-500 text-slate-50 p-2 rounded-lg mt-2" id="add-to-cart-btn">Add to cart</button>
         <button  class="bg-red-500 text-slate-50 p-2 rounded-lg mt-2">Close</button>
       </div>
     `;
@@ -123,12 +124,15 @@ export const createProduct = (product: ProductItem[]) => {
             title: product.title,
             price: product.price,
             description: product.description,
+            image: product.image,
             quantity: quantity,
             size: selectedSize,
           } as ProductModal);
+          saveProductModalListToLocalStorage();
           console.log(productModalList);
           setItemCount(1);
           productModal.remove();
+          
         });
     });
   });

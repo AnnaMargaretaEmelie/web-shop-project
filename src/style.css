@@ -1,6 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 .spinner {
   width: 100px;
   height: 100px;
@@ -72,11 +75,11 @@
   cursor: pointer;
 }
 
-#small:checked ~ label[for='small'],
-#medium:checked ~ label[for='medium'],
-#large:checked ~ label[for='large'],
-#x-large:checked ~ label[for='x-large'],
-#xx-large:checked ~ label[for='xx-large'] {
+#small:checked ~ label[for="small"],
+#medium:checked ~ label[for="medium"],
+#large:checked ~ label[for="large"],
+#x-large:checked ~ label[for="x-large"],
+#xx-large:checked ~ label[for="xx-large"] {
   background: #999;
   color: #fff;
 }

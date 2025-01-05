@@ -66,13 +66,22 @@
             <p>Shopping cart</p>
           </button>
           <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
-          <div id="slideover" class="side-panel overflow-auto">
-            <div class="flex items-center justify-between p-7">
+          <div
+            id="slideover"
+            class="side-panel overflow-auto flex flex-col items-center gap-5 relative"
+          >
+            <button id="close-button" class="absolute top-2 right-2">✖</button>
+            <div class="flex items-center justify-between mt-7 mb-3 w-full">
               <h2 class="flex-grow text-center">Shopping cart</h2>
-              <button id="close-button">✖</button>
             </div>
-            <hr class=" border-t border-black w-11/12 mx-auto">
-            <div id="cartElement-container"></div>
+            <hr class="border-t border-black w-11/12 mx-auto" />
+            <div id="cartElement-container" class="flex flex-col gap-5"></div>
+            <hr class="border-t border-black w-11/12 mx-auto" />
+            <button
+              class="bg-black hover:bg-gray-900 text-white py-2 px-4 rounded mb-5"
+            >
+              Go to checkout
+            </button>
           </div>
         </nav>
 

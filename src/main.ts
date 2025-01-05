@@ -127,14 +127,43 @@ function createCartElement() {
 
   productModalList.forEach((product) => {
     const productElement = document.createElement("div") as HTMLDivElement;
+    productElement.classList.add("grid", "grid-cols-3");
 
     productElement.innerHTML = `
-      <img src="${product.image}" alt="${product.title}" />
+      <img src="${product.image}" alt="${
+      product.title
+    }" class="col-span-1 h-auto" />
+      <div class="col-span-1 flex flex-col">
       <h3>${product.title}</h3>
-      <p>$${product.price}</p>
-      <input type="number" id="item-count" name="quantity" value="${product.quantity}" min="1" class="w-12 text-center border-t border-b border-gray-300">
-      <p>Size:${product.size}</p>
+      <div>
+      <input type="number" id="item-count" name="quantity" value="${
+        product.quantity
+      }" min="1" class="w-12 text-center border border-gray-300 rounded-lg h-7
+      ">
+      <select id="size-select" name="size" class="ml-2 p-1 border border-gray-300
+       rounded-lg">
+          <option value="small" ${
+            product.size === "small" ? "selected" : ""
+          }>Small</option>
+          <option value="medium" ${
+            product.size === "medium" ? "selected" : ""
+          }>Medium</option>
+          <option value="large" ${
+            product.size === "large" ? "selected" : ""
+          }>Large</option>
+          <option value="large" ${
+            product.size === "x-large" ? "selected" : ""
+          }>X-large</option>
+          <option value="large" ${
+            product.size === "xx-large" ? "selected" : ""
+          }>XX-large</option>
+        </select>
+        <div>
+        </div>
+        <div class="col-span-1 flex flex-col items-end">
       <button id="close-button"> ✖ </button>
+      <p>$${product.price}</p>
+      </div>
       
     `;
 
@@ -144,7 +173,6 @@ function createCartElement() {
     ) as HTMLInputElement;
     itemCountInput.addEventListener("change", () => {
       product.quantity = itemCountInput.value;
-     
     });
   });
 }

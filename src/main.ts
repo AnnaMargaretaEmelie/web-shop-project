@@ -133,6 +133,14 @@ export function saveProductModalListToLocalStorage() {
   localStorage.setItem('productModalList', JSON.stringify(productModalList));
 }
 
+const checkoutBtn = document.getElementById("checkoutBtn") as HTMLButtonElement;
+if (checkoutBtn) {
+  checkoutBtn.addEventListener("click", ()=> { 
+    redirectTo("checkout.html");
+    });
+}
+
+
 function createCartElement() {
   const cartContainer = document.getElementById(
     'cartElement-container'
@@ -192,4 +200,52 @@ function createCartElement() {
 }
 
 createCartElement();
+//#end region
+
+//#region Item display function
+
+function createCheckoutElement() {
+
+  const checkoutItemContainer = document.getElementById("orderSummaryContainer") as HTMLDivElement;
+  const checkoutItem = document.createElement("div");
+  checkoutItem.innerHTML = "";
+
+  loadProductModalListFromLocalStorage();
+  
+  
+
+  productModalList.forEach((product) => {
+    const checkoutElement = document.createElement('div');
+    // checkoutElement.classList.add('grid', 'grid-cols-3');
+
+    checkoutElement.innerHTML = `
+      <img src="${product.image}" alt="${
+      product.title
+    }" class="col-span-1 h-auto" />
+      <div class="col-span-1 flex flex-col">
+      <h3>${product.title}</h3>
+      <div>
+      <input type="number" id="item-count" name="quantity" value="${
+        product.quantity
+      }" min="1" class="w-12 text-center border border-gray-300 rounded-lg h-7
+      ">
+      <div class="col-span-1 flex flex-col items-end">
+      <button id="close-button"> ✖ </button>
+      <p>$${product.price}</p>
+      </div>
+    `;
+
+    console.log(productModalList);
+
+    checkoutItemContainer.appendChild(checkoutElement);
+    const itemCountInput = checkoutElement.querySelector(
+      '#item-count'
+    ) as HTMLInputElement;
+    itemCountInput.addEventListener('change', () => {
+      product.quantity = itemCountInput.value;
+    });
+})
+}
+
+createCheckoutElement();
 //#end region

@@ -209,30 +209,21 @@ function createCheckoutElement() {
   const checkoutItemContainer = document.getElementById("orderSummaryContainer") as HTMLDivElement;
   const checkoutItem = document.createElement("div");
   checkoutItem.innerHTML = "";
-
-  loadProductModalListFromLocalStorage();
   
-  
-
   productModalList.forEach((product) => {
     const checkoutElement = document.createElement('div');
-    // checkoutElement.classList.add('grid', 'grid-cols-3');
+    checkoutElement.className = "grid grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 border-b border-gray-200 p-3";
 
     checkoutElement.innerHTML = `
       <img src="${product.image}" alt="${
       product.title
-    }" class="col-span-1 h-auto" />
-      <div class="col-span-1 flex flex-col">
-      <h3>${product.title}</h3>
-      <div>
-      <input type="number" id="item-count" name="quantity" value="${
+    }" class="w-16 h-16 ml-3 object-cover"/>
+      <div class="font-medium">${product.title}<span>(${product.size})</span></div>
+      <input type="number" value="${
         product.quantity
-      }" min="1" class="w-12 text-center border border-gray-300 rounded-lg h-7
-      ">
-      <div class="col-span-1 flex flex-col items-end">
-      <button id="close-button"> ✖ </button>
-      <p>$${product.price}</p>
-      </div>
+      }" class="w-12 text-center border border-gray-300 rounded-lg">
+      <div class="font-medium">$${product.price}</div>
+      <button class="hover:underline"> ✖ </button>
     `;
 
     console.log(productModalList);

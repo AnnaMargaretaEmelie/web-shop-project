@@ -127,55 +127,76 @@ function createCartElement() {
 
   productModalList.forEach((product) => {
     const productElement = document.createElement("div") as HTMLDivElement;
-    productElement.classList.add("grid", "grid-cols-3");
+    productElement.classList.add(
+      "flex",
+      "justify-between",
+      "items-center",
+      "p-3",
+      "w-full",
+    "h-[200px]");
+   
 
     productElement.innerHTML = `
-      <img src="${product.image}" alt="${
+   <div class=" w-300px h-full">
+  <img src="${product.image}" alt="${
       product.title
-    }" class="col-span-1 h-auto" />
-      <div class="col-span-1 flex flex-col">
-      <h3>${product.title}</h3>
-      <div>
-      <input type="number" id="item-count" name="quantity" value="${
-        product.quantity
-      }" min="1" class="w-12 text-center border border-gray-300 rounded-lg h-7
-      ">
-      <select id="size-select" name="size" class="ml-2 p-1 border border-gray-300
-       rounded-lg">
-          <option value="small" ${
-            product.size === "small" ? "selected" : ""
-          }>Small</option>
-          <option value="medium" ${
-            product.size === "medium" ? "selected" : ""
-          }>Medium</option>
-          <option value="large" ${
-            product.size === "large" ? "selected" : ""
-          }>Large</option>
-          <option value="large" ${
-            product.size === "x-large" ? "selected" : ""
-          }>X-large</option>
-          <option value="large" ${
-            product.size === "xx-large" ? "selected" : ""
-          }>XX-large</option>
-        </select>
-        <div>
-        </div>
-        <div class="col-span-1 flex flex-col items-end">
-      <button id="close-button"> ✖ </button>
-      <p>$${product.price}</p>
-      </div>
-      
+    }" class="w-full h-full object-contain" />
+</div>
+<div>
+  <div class="w-1/3">
+    <h3>${product.title}</h3>
+  </div>
+  <div>
+    <input
+      type="number"
+      id="item-count-${product.id}"
+      name="quantity"
+      value="${product.quantity}"
+      min="1"
+      class="w-12 text-center border border-gray-300 rounded-lg h-7"
+    />
+    <select
+      id="size-select-${product.id}"
+      name="size"
+      class="ml-2 p-1 border border-gray-300 rounded-lg"
+    >
+      <option value="small" ${product.size === "small" ? "selected" : ""}>
+        Small
+      </option>
+      <option value="medium" ${product.size === "medium" ? "selected" : ""}>
+        Medium
+      </option>
+      <option value="large" ${product.size === "large" ? "selected" : ""}>
+        Large
+      </option>
+      <option value="x-large" ${product.size === "x-large" ? "selected" : ""}>
+        X-large
+      </option>
+      <option value="xx-large" ${product.size === "xx-large" ? "selected" : ""}>
+        XX-large
+      </option>
+    </select>
+  </div>
+</div>
+<div class="w-1/3">
+  <button id="close-button-${product.id}">✖</button>
+  <p>$${product.price}</p>
+</div>
     `;
 
     cartContainer.appendChild(productElement);
     const itemCountInput = productElement.querySelector(
       "#item-count"
     ) as HTMLInputElement;
-    itemCountInput.addEventListener("change", () => {
+    itemCountInput?.addEventListener("change", () => {
       product.quantity = itemCountInput.value;
     });
   });
 }
 
 createCartElement();
+
+document.getElementById("checkout-button")?.addEventListener("click", () => {
+  redirectTo("checkout.html");
+});
 //#end region

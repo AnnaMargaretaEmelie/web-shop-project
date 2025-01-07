@@ -253,13 +253,19 @@ orderHistoryElement();
 
 //#region Item display function
 
+function removeProduct(index:number) {
+  productModalList.splice(index, 1);
+  saveProductModalListToLocalStorage();
+  createCheckoutElement();
+}
+
 function createCheckoutElement() {
 
   const checkoutItemContainer = document.getElementById("orderSummaryContainer") as HTMLDivElement;
-  const checkoutItem = document.createElement("div");
-  checkoutItem.innerHTML = "";
+  //const checkoutItem = document.createElement("div");
+  checkoutItemContainer.innerHTML = "";
   
-  productModalList.forEach((product) => {
+  productModalList.forEach((product,index) => {
     const checkoutElement = document.createElement('div');
     checkoutElement.className = "grid grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 border-b border-gray-200 p-3";
 
@@ -270,20 +276,25 @@ function createCheckoutElement() {
       <div class="font-medium">${product.title}<span>(${product.size})</span></div>
       <input type="number" value="${
         product.quantity
-      }" class="w-12 text-center border border-gray-300 rounded-lg">
+      }" id="item-count" class="w-12 text-center border border-gray-300 rounded-lg">
       <div class="font-medium">$${product.price}</div>
-      <button class="hover:underline"> ✖ </button>
+      <button class="hover:underline remove-button"> ✖ </button>
     `;
 
-    console.log(productModalList);
-
     checkoutItemContainer.appendChild(checkoutElement);
+
     const itemCountInput = checkoutElement.querySelector(
       '#item-count'
     ) as HTMLInputElement;
     itemCountInput.addEventListener('change', () => {
       product.quantity = itemCountInput.value;
+      saveProductModalListToLocalStorage();
     });
+
+    const removeButton = checkoutElement.querySelector(".remove-button") as HTMLButtonElement;
+    removeButton.addEventListener("click", () => {
+      removeProduct(index);
+    }) 
 })
 }
 

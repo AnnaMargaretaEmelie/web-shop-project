@@ -153,6 +153,7 @@ document
   .getElementById('cart-button')
   ?.addEventListener('click', createCartElement);
 document.getElementById('close-button')?.addEventListener('click', hideCart);
+document.getElementById('overlay')?.addEventListener('click', hideCart);
 
 function loadProductModalListFromLocalStorage() {
   const storedProductModalList = localStorage.getItem('productModalList');

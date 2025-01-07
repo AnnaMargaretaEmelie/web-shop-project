@@ -115,7 +115,7 @@ export const createProduct = (product: ProductItem[]) => {
       productModal
         .querySelector('.bg-orange-500')
         ?.addEventListener('click', () => {
-          const quantity = getItemCount().toString();
+          const quantity = parseInt(getItemCount().toString(), 10);
           const selectedSize = document.querySelector(
             'input[name="s-size"]:checked'
           )?.id;

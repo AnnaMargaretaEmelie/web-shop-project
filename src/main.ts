@@ -190,10 +190,30 @@ function createCartElement() {
 
     cartContainer.appendChild(productElement);
     const itemCountInput = productElement.querySelector(
-      '#item-count'
+      `#item-count-${product.id}`
     ) as HTMLInputElement;
     itemCountInput?.addEventListener('change', () => {
-      product.quantity = itemCountInput.value;
+      product.quantity = parseInt(itemCountInput.value);
+      saveProductModalListToLocalStorage();
+    });
+
+    const sizeSelect = productElement.querySelector(
+      `#size-select-${product.id}`
+    ) as HTMLSelectElement;
+    sizeSelect.addEventListener('change', () => {
+      product.size = sizeSelect.value;
+      saveProductModalListToLocalStorage();
+    });
+
+    const closeButton = productElement.querySelector(
+      `#close-button-${product.id}`
+    ) as HTMLButtonElement;
+    closeButton.addEventListener('click', () => {
+      productModalList = productModalList.filter(
+        (item) => item.id !== product.id
+      );
+      saveProductModalListToLocalStorage();
+      createCartElement();
     });
   });
 }

@@ -11,8 +11,8 @@
     <div id="product-app" class="w-full h-screen">
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
         <nav class="col-span-4 flex justify-between items-center p-4">
-          <div class="relative ml-6">
-            <div class="flex gap-1">
+          <div class="relative md:ml-6">
+            <div class="flex mr-10">
               <button
                 type="button"
                 id="product-button"
@@ -24,7 +24,7 @@
               <img
                 src="/src/assets/arrow_down.svg"
                 alt="arrow down"
-                class="w-3"
+                class="w-3 ml-0.5 pt-1.5"
               />
             </div>
 
@@ -36,6 +36,13 @@
               aria-labelledby="product-button"
             >
               <div class="py-1">
+                <a
+                  id="all-products-btn"
+                  href="/products"
+                  class="text-gray-700 block px-4 py-2 text-sm hover:bg-gray-100"
+                  role="menuitem"
+                  >All products</a
+                >
                 <a
                   id="filter-btn-women"
                   href="/products?category=women's%20clothing"
@@ -56,14 +63,14 @@
           <a href="/index.html" class="mx-auto w-40"
             ><img src="/src/assets/LOGO_webshopG8_Black.svg" alt="p"
           /></a>
-          <button class="text-center mr-6" id="cart-button">
+          <button class="text-center ml-8" id="cart-button">
             <a href="#"
               ><img
                 src="src/assets/shopping_bag.svg"
                 alt="Varukorg"
                 class="w-6 mx-auto"
             /></a>
-            <p>Shopping cart</p>
+            <p class="text-xs md:text-sm">Shopping cart</p>
           </button>
 
           <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
@@ -77,18 +84,21 @@
             </div>
             <hr class="border-t border-black w-11/12 mx-auto" />
             <div id="cartElement-container" class="flex flex-col gap-5"></div>
-            <hr class="border-t border-black w-11/12 mx-auto" />
+            <div class=" flex flex-col gap-5 w-full items-center">
+            <div id="totalPrice-container" class="flex justify-between w-full pl-4 pr-4"></div>
             <button
-              class="bg-black hover:bg-gray-900 text-white py-2 px-4 rounded mb-5" id="checkout-button"
+              class="bg-black hover:bg-gray-900 text-white py-2 px-4 rounded mb-5 w-48 h-9"
+              id="checkout-button"
             >
               Go to checkout
             </button>
           </div>
+          </div>
         </nav>
         <div
-          class="col-span-5 row-span-8 row-start-2 border overflow-auto px-8 bg-slate-100"
+          class="col-span-5 row-span-8 row-start-2 border overflow-auto bg-slate-100"
         >
-          <div class="bg-stone-300 w-full flex justify-around shadow-md p-2">
+          <div class="bg-stone-300 w-full flex justify-around shadow-md">
             <a
               href="/products"
               id="product-page-filter-all"
@@ -113,18 +123,18 @@
           <div class="spinner"></div>
         </div>
         <footer
-          class="col-span-5 row-start-10 flex justify-around bg-stone-200"
+          class="col-span-5 row-start-10 flex md:flex-row flex-col justify-around bg-stone-200 h-fit md:h-full"
         >
-          <ul class="mt-1">
+          <ul class="m-auto text-center">
             <h3>Shop</h3>
-            <li class="text-xs">
+            <li class="text-sm">
               <a
                 href="/products?category=men's%20clothing"
                 class="hover:bg-stone-300"
                 >Men's clothing</a
               >
             </li>
-            <li class="text-xs">
+            <li class="text-sm">
               <a
                 href="/products?category=women's%20clothing"
                 class="hover:bg-stone-300"
@@ -132,17 +142,17 @@
               >
             </li>
           </ul>
-          <ul class="mt-1">
+          <ul class="m-auto text-center">
             <h3>Contact</h3>
-            <li class="text-xs">email@email.com</li>
-            <li class="text-xs">
+            <li class="text-sm">email@email.com</li>
+            <li class="text-sm">
               <a href="/checkout.html" class="hover:bg-stone-300">Instagram</a>
             </li>
           </ul>
-          <ul class="mt-1">
+          <ul class="m-auto text-center">
             <h3>Visit</h3>
-            <li class="text-xs">Adressvägen 1</li>
-            <li class="text-xs">123 45 Stockholm</li>
+            <li class="text-sm">Adressvägen 1</li>
+            <li class="text-sm">123 45 Stockholm</li>
           </ul>
         </footer>
       </div>

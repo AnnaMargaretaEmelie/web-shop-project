@@ -4,6 +4,6 @@ export interface ProductModal {
   price: number;
   description: string;
   image: string;
-  quantity: string;
+  quantity: number;
   size: string;
 }

@@ -1,4 +1,3 @@
-import { ProductItem, CartItem } from './data/models/product';
 import {
   showNavDropdown,
   hideNavDropdown,
@@ -321,10 +320,9 @@ function createCheckoutElement() {
   const checkoutItemContainer = document.getElementById(
     'orderSummaryContainer'
   ) as HTMLDivElement;
-  //const checkoutItem = document.createElement("div");
-  checkoutItemContainer.innerHTML = '';
+  checkoutItemContainer ? (checkoutItemContainer.innerHTML = '') : ';';
 
-  productModalList.forEach((product, index) => {
+  productModalList?.forEach((product, index) => {
     const checkoutElement = document.createElement('div');
     checkoutElement.className =
       'grid grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 border-b border-gray-200 p-3';
@@ -337,7 +335,7 @@ function createCheckoutElement() {
       <button class="hover:underline remove-button"> ✖ </button>
     `;
 
-    checkoutItemContainer.appendChild(checkoutElement);
+    checkoutItemContainer?.appendChild(checkoutElement);
 
     const itemCountInput = checkoutElement.querySelector(
       '#item-count'

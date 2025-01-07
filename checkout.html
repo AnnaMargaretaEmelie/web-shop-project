@@ -95,7 +95,36 @@
           class="col-span-5 row-span-8 row-start-2 bg-stone-200 flex justify-center overflow-y-scroll"
         >
           <div class="bg-stone-300 md:w-2/3 drop-shadow-lg h-max">
-            <div class="bg-stone-100 m-0 md:m-5 grid gap-4 grid-cols-7">
+            <div class="flex items-center justify-center p-5">
+              <button
+                class="border-b border-r border-slate-400 bg-blue-300 px-2 rounded-sm hover:bg-blue-400 hover:border-slate-600"
+                id="checkoutButton"
+              >
+                Checkout
+              </button>
+              <button
+                class="border-r border-b border-slate-400 bg-blue-300 px-2 rounded-sm hover:bg-blue-400 hover:border-slate-600"
+                id="orderHistoryButton"
+              >
+                Orderhistory
+              </button>
+            </div>
+            <div class="hidden" id="orderHistory">
+              <div class="bg-stone-100 m-0 md:m-5 grid gap-4 grid-cols-7">
+                <h2 class="mt-10 mb-5 text-xl col-span-7">Order History</h2>
+                <div class="w-full h-0.5 bg-stone-400 col-span-6"></div>
+                <div
+                  id="orderHistoryContainer"
+                  class="col-span-7 overflow-y-scroll max-h-[800px]"
+                ></div>
+                <div class="w-full h-0.5 bg-stone-400 col-span-6"></div>
+              </div>
+            </div>
+
+            <div
+              class="bg-stone-100 m-0 md:m-5 grid gap-4 grid-cols-7"
+              id="checkout-summary"
+            >
               <h2 class="mt-10 mb-5 text-xl col-span-7">Order summary</h2>
               <div class="w-full h-0.5 bg-stone-400 col-span-6"></div>
               <div id="orderSummaryContainer" class="col-span-7">
@@ -103,7 +132,10 @@
               <div class="w-full h-0.5 bg-stone-400 col-span-6"></div>
             </div>
 
-            <div class="bg-stone-100 m-0 md:m-5 p-0 md:p-5">
+            <div
+              class="bg-stone-100 m-0 md:m-5 p-0 md:p-5"
+              id="checkout-form-container"
+            >
               <h2 class="mt-10 text-xl">Your information</h2>
               <form id="checkoutForm" class="grid gap-4 m-[0.25rem] md:m-5">
                 <div class="grid grid-cols-2 gap-4">

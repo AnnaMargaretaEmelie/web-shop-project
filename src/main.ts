@@ -1,5 +1,4 @@
-import { ProductItem } from './data/models/product';
-import { CartItem } from './data/models/product';
+import { ProductItem, CartItem } from './data/models/product';
 import {
   showNavDropdown,
   hideNavDropdown,
@@ -9,6 +8,8 @@ import { getProducts } from './data/services/productService';
 import { createProduct } from './createProduct';
 import { redirectTo } from './helpers/redirectTo';
 import { ProductModal } from './data/models/productModal';
+import { orderPlacedModal } from './components/orderPlacedModal';
+import { orderHistoryElement } from './components/orderHistoryElement';
 
 const getProductData = getProducts();
 let itemCount = 1;
@@ -111,7 +112,23 @@ form?.addEventListener('submit', (e) => {
 
   if (form.checkValidity()) {
     console.log('Form is valid! Sending data...');
-    alert('Thank you for your order');
+    const existingOrder = localStorage.getItem('order');
+    let orderList = existingOrder ? JSON.parse(existingOrder) : [];
+
+    const newOrderEntry = {
+      id: Date.now(),
+      timePurchased: new Date().toISOString(),
+      items: productModalList,
+    };
+    if (productModalList.length > 0) {
+      orderList.push(newOrderEntry);
+    }
+    orderPlacedModal(newOrderEntry);
+    localStorage.setItem('order', JSON.stringify(orderList));
+    productModalList = [];
+    localStorage.removeItem('productModalList');
+
+    form.reset();
   } else {
     console.log('Form has errors.');
   }
@@ -201,6 +218,38 @@ function createCartElement() {
 
 createCartElement();
 //#end region
+
+document.getElementById('orderHistoryButton')?.addEventListener('click', () => {
+  document.getElementById('orderHistory')?.classList.remove('hidden');
+  document.getElementById('checkout-summary')?.classList.add('hidden');
+  document.getElementById('checkout-form-container')?.classList.add('hidden');
+});
+
+document.getElementById('checkoutButton')?.addEventListener('click', () => {
+  document.getElementById('orderHistory')?.classList.add('hidden');
+  document.getElementById('checkout-summary')?.classList.remove('hidden');
+  document
+    .getElementById('checkout-form-container')
+    ?.classList.remove('hidden');
+});
+
+orderHistoryElement();
+
+document.getElementById('orderHistoryButton')?.addEventListener('click', () => {
+  document.getElementById('orderHistory')?.classList.remove('hidden');
+  document.getElementById('checkout-summary')?.classList.add('hidden');
+  document.getElementById('checkout-form-container')?.classList.add('hidden');
+});
+
+document.getElementById('checkoutButton')?.addEventListener('click', () => {
+  document.getElementById('orderHistory')?.classList.add('hidden');
+  document.getElementById('checkout-summary')?.classList.remove('hidden');
+  document
+    .getElementById('checkout-form-container')
+    ?.classList.remove('hidden');
+});
+
+orderHistoryElement();
 
 //#region Item display function
 

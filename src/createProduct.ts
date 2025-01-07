@@ -38,7 +38,7 @@ export const createProduct = (product: ProductItem[]) => {
       product.title || 'Title'
     }</div>
     <div class="w-full pl-2">${product.category || 'Category'}</div>
-    <div class="w-full pl-2">${product.price || 'Price'} kr </div>
+    <div class="w-full pl-2">$${product.price || 'Price'}</div>
   `;
     document.getElementById('card-container')?.appendChild(productCard);
     productCard.addEventListener('click', () => {
@@ -59,15 +59,15 @@ export const createProduct = (product: ProductItem[]) => {
       <div class="bg-white p-4 rounded-lg max-w-72 md:max-w-[900px]  max-h-[650px] md:max-h-[950px]">
         <img src="${product.image}" alt="image of ${
         product.title
-      }" class="max-h-60 md:max-h-[550px]  w-full" /> 
+      }" class="max-h-60 md:max-h-[450px]  w-full  object-contain" /> 
         <div class="border-b border-black/10 shadow-md w-full pl-2">${
           product.title || 'Title'
         }</div>
         <div class="w-full pl-2">${product.category || 'Category'}</div>
-        <div class="w-full pl-2 my-1.5 max-h-40 md:max-h-full overflow-scroll md:overflow-visible shadow-inner">${
+        <div class="w-full pl-2 my-1.5 max-h-24 2xl:max-h-full overflow-auto  shadow-inner">${
           product.description || 'Description'
         }</div>
-        <div class="w-full pl-2">${product.price || 'Price'} kr </div>
+        <div class="w-full pl-2">$${product.price || 'Price'}</div>
         <div class="select-size flex" >
             <input type="radio" name="s-size" id="small" checked/>
             <input type="radio" name="s-size" id="medium" />
@@ -115,7 +115,7 @@ export const createProduct = (product: ProductItem[]) => {
       productModal
         .querySelector('.bg-orange-500')
         ?.addEventListener('click', () => {
-          const quantity = getItemCount().toString();
+          const quantity = parseInt(getItemCount().toString(), 10);
           const selectedSize = document.querySelector(
             'input[name="s-size"]:checked'
           )?.id;
@@ -132,7 +132,6 @@ export const createProduct = (product: ProductItem[]) => {
           console.log(productModalList);
           setItemCount(1);
           productModal.remove();
-          
         });
     });
   });

@@ -150,6 +150,14 @@ export function saveProductModalListToLocalStorage() {
   localStorage.setItem('productModalList', JSON.stringify(productModalList));
 }
 
+const checkoutBtn = document.getElementById("checkoutBtn") as HTMLButtonElement;
+if (checkoutBtn) {
+  checkoutBtn.addEventListener("click", ()=> { 
+    redirectTo("checkout.html");
+    });
+}
+
+
 function createCartElement() {
   const cartContainer = document.getElementById(
     'cartElement-container'
@@ -226,3 +234,69 @@ document.getElementById('checkoutButton')?.addEventListener('click', () => {
 });
 
 orderHistoryElement();
+
+document.getElementById('orderHistoryButton')?.addEventListener('click', () => {
+  document.getElementById('orderHistory')?.classList.remove('hidden');
+  document.getElementById('checkout-summary')?.classList.add('hidden');
+  document.getElementById('checkout-form-container')?.classList.add('hidden');
+});
+
+document.getElementById('checkoutButton')?.addEventListener('click', () => {
+  document.getElementById('orderHistory')?.classList.add('hidden');
+  document.getElementById('checkout-summary')?.classList.remove('hidden');
+  document
+    .getElementById('checkout-form-container')
+    ?.classList.remove('hidden');
+});
+
+orderHistoryElement();
+
+//#region Item display function
+
+function removeProduct(index:number) {
+  productModalList.splice(index, 1);
+  saveProductModalListToLocalStorage();
+  createCheckoutElement();
+}
+
+function createCheckoutElement() {
+
+  const checkoutItemContainer = document.getElementById("orderSummaryContainer") as HTMLDivElement;
+  //const checkoutItem = document.createElement("div");
+  checkoutItemContainer.innerHTML = "";
+  
+  productModalList.forEach((product,index) => {
+    const checkoutElement = document.createElement('div');
+    checkoutElement.className = "grid grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 border-b border-gray-200 p-3";
+
+    checkoutElement.innerHTML = `
+      <img src="${product.image}" alt="${
+      product.title
+    }" class="w-16 h-16 ml-3 object-cover"/>
+      <div class="font-medium">${product.title}<span>(${product.size})</span></div>
+      <input type="number" value="${
+        product.quantity
+      }" id="item-count" class="w-12 text-center border border-gray-300 rounded-lg">
+      <div class="font-medium">$${product.price}</div>
+      <button class="hover:underline remove-button"> ✖ </button>
+    `;
+
+    checkoutItemContainer.appendChild(checkoutElement);
+
+    const itemCountInput = checkoutElement.querySelector(
+      '#item-count'
+    ) as HTMLInputElement;
+    itemCountInput.addEventListener('change', () => {
+      product.quantity = itemCountInput.value;
+      saveProductModalListToLocalStorage();
+    });
+
+    const removeButton = checkoutElement.querySelector(".remove-button") as HTMLButtonElement;
+    removeButton.addEventListener("click", () => {
+      removeProduct(index);
+    }) 
+})
+}
+
+createCheckoutElement();
+//#end region

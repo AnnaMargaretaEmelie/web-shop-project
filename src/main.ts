@@ -341,7 +341,7 @@ function createCheckoutElement() {
       '#item-count'
     ) as HTMLInputElement;
     itemCountInput.addEventListener('change', () => {
-      product.quantity = itemCountInput.value;
+      product.quantity = itemCountInput.valueAsNumber;
       saveProductModalListToLocalStorage();
     });
 

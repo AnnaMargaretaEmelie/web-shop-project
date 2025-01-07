@@ -59,12 +59,12 @@ export const createProduct = (product: ProductItem[]) => {
       <div class="bg-white p-4 rounded-lg max-w-72 md:max-w-[900px]  max-h-[650px] md:max-h-[950px]">
         <img src="${product.image}" alt="image of ${
         product.title
-      }" class="max-h-60 md:max-h-[550px]  w-full" /> 
+      }" class="max-h-60 md:max-h-[450px]  w-full  object-contain" /> 
         <div class="border-b border-black/10 shadow-md w-full pl-2">${
           product.title || 'Title'
         }</div>
         <div class="w-full pl-2">${product.category || 'Category'}</div>
-        <div class="w-full pl-2 my-1.5 max-h-40 md:max-h-full overflow-scroll md:overflow-visible shadow-inner">${
+        <div class="w-full pl-2 my-1.5 max-h-24 2xl:max-h-full overflow-auto  shadow-inner">${
           product.description || 'Description'
         }</div>
         <div class="w-full pl-2">${product.price || 'Price'} kr </div>
@@ -132,7 +132,6 @@ export const createProduct = (product: ProductItem[]) => {
           console.log(productModalList);
           setItemCount(1);
           productModal.remove();
-          
         });
     });
   });

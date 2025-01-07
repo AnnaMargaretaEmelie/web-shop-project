@@ -38,7 +38,7 @@ export const createProduct = (product: ProductItem[]) => {
       product.title || 'Title'
     }</div>
     <div class="w-full pl-2">${product.category || 'Category'}</div>
-    <div class="w-full pl-2">${product.price || 'Price'} kr </div>
+    <div class="w-full pl-2">$${product.price || 'Price'}</div>
   `;
     document.getElementById('card-container')?.appendChild(productCard);
     productCard.addEventListener('click', () => {
@@ -67,7 +67,7 @@ export const createProduct = (product: ProductItem[]) => {
         <div class="w-full pl-2 my-1.5 max-h-24 2xl:max-h-full overflow-auto  shadow-inner">${
           product.description || 'Description'
         }</div>
-        <div class="w-full pl-2">${product.price || 'Price'} kr </div>
+        <div class="w-full pl-2">$${product.price || 'Price'}</div>
         <div class="select-size flex" >
             <input type="radio" name="s-size" id="small" checked/>
             <input type="radio" name="s-size" id="medium" />

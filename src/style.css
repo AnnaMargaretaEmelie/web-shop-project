@@ -4,10 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  color: #333031;
-}
-
 .spinner {
   width: 100px;
   height: 100px;
@@ -127,8 +123,20 @@ body {
   color: #333031;
 }
 
+.hover-custom-text-color:hover {
+  color: #333031;
+}
+
+.lighter-text-color {
+  color: #808080;
+}
+
 .background-color {
   background-color: #e9e5e3;
+}
+
+.grey-background-color {
+  background-color: #f0f0f0;
 }
 
 .hover-background-color:hover {
@@ -152,6 +160,10 @@ body {
   bottom: 0;
   width: 100%;
 }
+
+ .active-link {
+  color: #333031;
+} 
 
 @keyframes stroke {
   100% {

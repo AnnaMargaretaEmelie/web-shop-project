@@ -17,7 +17,7 @@
                 type="button"
                 id="product-button"
                 aria-haspopup="true"
-                class="relative z-10"
+                class="relative z-10 font-jost mr-1"
               >
                 Products
               </button>
@@ -39,21 +39,21 @@
                 <a
                   id="all-products-btn"
                   href="/products"
-                  class="text-gray-700 block px-4 py-2 text-sm hover:bg-gray-100"
+                  class="text-gray-700 block px-4 py-2 font-jost text-sm hover:bg-gray-100"
                   role="menuitem"
                   >All products</a
                 >
                 <a
                   id="filter-btn-women"
                   href="/products?category=women's%20clothing"
-                  class="text-gray-700 block px-4 py-2 text-sm hover:bg-gray-100"
+                  class="text-gray-700 block px-4 py-2 font-jost text-sm hover:bg-gray-100"
                   role="menuitem"
                   >Women's clothing</a
                 >
                 <a
                   id="filter-btn-men"
                   href="/products?category=men's%20clothing"
-                  class="text-gray-700 block px-4 py-2 text-sm hover:bg-gray-100"
+                  class="text-gray-700 block px-4 py-2 font-jost text-sm hover:bg-gray-100"
                   role="menuitem"
                   >Men's clothing</a
                 >
@@ -67,10 +67,10 @@
             <a href="#"
               ><img
                 src="src/assets/shopping_bag.svg"
-                alt="Varukorg"
+                alt="Shopping cart"
                 class="w-6 mx-auto"
             /></a>
-            <p class="text-xs md:text-sm">Shopping cart</p>
+            <p class="font-jost text-xs md:text-sm">Shopping cart</p>
           </button>
           <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
           <div
@@ -79,14 +79,14 @@
           >
             <button id="close-button" class="absolute top-2 right-2">✖</button>
             <div class="flex items-center justify-between mt-7 mb-3 w-full">
-              <h2 class="flex-grow text-center">Shopping cart</h2>
+              <h2 class="flex-grow text-center font-jost">Shopping cart</h2>
             </div>
             <hr class="border-t border-black w-11/12 mx-auto" />
             <div id="cartElement-container"></div>
             <div class=" flex flex-col gap-5 w-full items-center">
             <div id="totalPrice-container" class="flex justify-between w-full pl-4 pr-4"></div>
             <button
-              class="bg-black hover:bg-gray-900 text-white py-2 px-4 rounded mb-5 w-48 h-9"
+              class="bg-black hover:bg-gray-900 text-white font-jost py-2 px-4 rounded mb-5 w-48 h-9"
               id="checkout-button"
             >
               Go to checkout

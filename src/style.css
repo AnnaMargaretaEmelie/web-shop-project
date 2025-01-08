@@ -127,6 +127,10 @@ body {
   color: #333031;
 }
 
+.background-color {
+  background-color: #e9e5e3;
+}
+
 .hover-background-color:hover {
   background-color: #e9e5e3;
 }
@@ -141,6 +145,12 @@ body {
 
 .logo-hover:hover {
   filter: invert(20%) sepia(10%) saturate(0%) hue-rotate(0deg) brightness(90%) contrast(90%);
+}
+
+.fixed-bottom {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
 }
 
 @keyframes stroke {

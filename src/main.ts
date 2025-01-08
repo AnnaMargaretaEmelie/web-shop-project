@@ -165,12 +165,9 @@ export function saveProductModalListToLocalStorage() {
   localStorage.setItem('productModalList', JSON.stringify(productModalList));
 }
 
-const checkoutBtn = document.getElementById('checkoutBtn') as HTMLButtonElement;
-if (checkoutBtn) {
-  checkoutBtn.addEventListener('click', () => {
-    redirectTo('checkout.html');
-  });
-}
+document.getElementById("checkout-button")?.addEventListener("click", () => {
+  redirectTo("checkout.html");
+});
 
 function createCartElement() {
   const cartContainer = document.getElementById(
@@ -178,7 +175,15 @@ function createCartElement() {
   ) as HTMLDivElement;
   cartContainer.innerHTML = '';
 
-  productModalList.forEach((product) => {
+  if (productModalList.length === 0) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.classList.add("text-center");
+    emptyMessage.innerText = "Your cart is empty";
+    cartContainer.appendChild(emptyMessage);
+    return;
+  }
+
+  productModalList.forEach((product: ProductModal) => {
     const productElement = document.createElement('div') as HTMLDivElement;
     productElement.classList.add(
       'flex',
@@ -262,11 +267,12 @@ function createCartElement() {
       `#close-button-${product.id}`
     ) as HTMLButtonElement;
     closeButton.addEventListener('click', () => {
-      productModalList = productModalList.filter(
-        (item) => item.id !== product.id
-      );
-      saveProductModalListToLocalStorage();
-      createCartElement();
+      const index = productModalList.findIndex(p => p.id === product.id);
+      if (index !== -1) {
+        productModalList.splice(index, 1);
+        saveProductModalListToLocalStorage();
+        createCartElement();
+      }
     });
   });
 
@@ -282,15 +288,28 @@ function createCartElement() {
 
 createCartElement();
 
-function calculateTotalPrice() {
-  return productModalList.reduce((total, product) => {
-    return total + product.price * product.quantity;
-  }, 0);
+//Vet inte riktigt vart denna funktionen skall användas dock
+export function checkingExistingProduct(product: ProductModal) {
+  const existingProduct = productModalList.find(
+    (item) => item.id === product.id && item.size === product.size
+  );
+
+  if (existingProduct) {
+    existingProduct.quantity += product.quantity;
+  } else {
+    productModalList.push(product);
+  }
+
+  saveProductModalListToLocalStorage();
+  createCartElement();
 }
 
-document.getElementById('checkout-button')?.addEventListener('click', () => {
-  redirectTo('checkout.html');
-});
+function calculateTotalPrice() {
+  const totalPrice = productModalList.reduce((total, product) => {
+    return total + product.price * product.quantity;
+  }, 0);
+  return Math.ceil(totalPrice);
+}
 //#end region
 
 document.getElementById('orderHistoryButton')?.addEventListener('click', () => {

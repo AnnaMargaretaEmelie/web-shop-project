@@ -1,6 +1,8 @@
 import {
   showNavDropdown,
   hideNavDropdown,
+  rotateArrowBack,
+  rotateArrow,
 } from './helpers/NavDropdownFunctions';
 import { openCart, hideCart } from './helpers/CartFunctions';
 import { getProducts } from './data/services/productService';
@@ -39,18 +41,28 @@ export const decrementItemCount = () => {
     updateItemCountDisplay();
   }
 };
-document
-  .getElementById('product-button')
-  ?.addEventListener('mouseenter', showNavDropdown);
-document
-  .getElementById('product-button')
-  ?.addEventListener('mouseleave', () => {
+  const productButton = document.getElementById('product-button');
+  const dropdownMenu = document.getElementById('dropdown-menu');
+
+  productButton?.addEventListener('mouseenter', () => {
+    showNavDropdown();
+    rotateArrow();
+  });
+
+  productButton?.addEventListener('mouseleave', () => {
     setTimeout(() => {
-      if (!document.getElementById('dropdown-menu')?.matches(':hover')) {
+      if (!dropdownMenu?.matches(':hover')) {
         hideNavDropdown();
+        rotateArrowBack();
       }
     }, 300);
   });
+
+  dropdownMenu?.addEventListener('mouseleave', () => {
+    hideNavDropdown();
+    rotateArrowBack();
+  });
+
 
 document
   .getElementById('dropdown-menu')

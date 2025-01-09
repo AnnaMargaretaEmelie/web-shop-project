@@ -76,22 +76,24 @@
           <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
           <div
             id="slideover"
-            class="side-panel overflow-auto flex flex-col items-center gap-5 relative"
+            class="side-panel flex flex-col items-center relative"
           >
             <button id="close-button" class="absolute top-2 right-2">✖</button>
-            <div class="flex items-center justify-between mt-7 mb-3 w-full">
+            <div class="flex items-center justify-between mt-5  w-full">
               <h2 class="flex-grow text-center">Shopping cart</h2>
             </div>
-            <hr class="border-t border-black w-11/12 mx-auto" />
-            <div id="cartElement-container"></div>
-            <div class=" flex flex-col gap-5 w-full items-center">
-            <div id="totalPrice-container" class="flex justify-between w-full pl-4 pr-4"></div>
+            <hr class="border-t border-black w-full mt-5" />
+            <div id="cartElement-container" class="overflow-auto"></div>
+            <div class=" flex flex-col gap-5 w-full items-center fixed-bottom">
+              <div class="flex  flex-col w-full background-color">
+            <div id="totalPrice-container" class="flex justify-between w-full pl-4 pr-4 pt-4 font-bold"></div>
             <button
-              class="hover:bg-gray-900 text-white py-2 px-4 rounded mb-5 w-48 h-9" style="background-color: #333031;"
+              class="hover:bg-gray-900 text-white py-2 px-4 rounded mb-5 w-48 h-9 self-center mt-7" style="background-color: #333031;"
               id="checkout-button"
             >
               Go to checkout
             </button>
+            </div>
           </div>
           </div>
         </nav>
@@ -268,19 +270,19 @@
         <footer
           class="col-span-5 row-start-10 flex md:flex-row flex-col justify-around bg-stone-200 h-fit md:h-full"
         >
-          <ul class="m-auto text-center">
+         <ul class="m-auto text-center">
             <h3>Shop</h3>
             <li class="text-sm">
               <a
                 href="/products?category=men's%20clothing"
-                class="hover:bg-stone-300"
+                class="hover-background-color pl-1 pr-1"
                 >Men's clothing</a
               >
             </li>
             <li class="text-sm">
               <a
                 href="/products?category=women's%20clothing"
-                class="hover:bg-stone-300"
+                class="hover-background-color pl-1 pr-1"
                 >Women's clothing</a
               >
             </li>
@@ -289,7 +291,7 @@
             <h3>Contact</h3>
             <li class="text-sm">email@email.com</li>
             <li class="text-sm">
-              <a href="/checkout.html" class="hover:bg-stone-300">Instagram</a>
+              <a href="/checkout.html" class="hover-background-color pl-1 pr-1">Instagram</a>
             </li>
           </ul>
           <ul class="m-auto text-center">

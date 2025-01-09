@@ -388,3 +388,17 @@ function createCheckoutElement() {
 
 createCheckoutElement();
 //#end region
+
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPath = window.location.pathname;
+  const links = document.querySelectorAll("product-link") as NodeListOf<HTMLAnchorElement>;
+  links.forEach((link: HTMLAnchorElement) => {
+    if (link.href.includes(currentPath)) {
+      link.classList.add("active-link");
+    }
+    link.addEventListener("click", () => {
+      links.forEach((l: HTMLAnchorElement) => l.classList.remove("active-link"));
+      link.classList.add("active-link");
+    });
+  });
+});

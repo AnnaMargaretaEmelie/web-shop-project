@@ -12,7 +12,7 @@
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
         <nav class="col-span-4 flex justify-between items-center p-4">
           <div class="relative md:ml-6">
-            <div class="flex mr-10">
+            <div class="flex mr-10 custom-text-color p-1 hover-background-color pl-2 pr-2">
               <button
                 type="button"
                 id="product-button"
@@ -24,7 +24,8 @@
               <img
                 src="/src/assets/arrow_down.svg"
                 alt="arrow down"
-                class="w-3 ml-0.5 pt-1.5"
+                class="w-3 ml-1 pt-0.5 transition-transform"
+                id="arrow-down"
               />
             </div>
 
@@ -46,7 +47,9 @@
                 <a
                   id="filter-btn-women"
                   href="/products?category=women's%20clothing"
+
                   class="text-gray-700 block px-4 py-2 font-jost text-sm hover:bg-gray-100"
+
                   role="menuitem"
                   >Women's clothing</a
                 >
@@ -61,12 +64,13 @@
             </div>
           </div>
           <a href="/index.html" class="mx-auto w-40"
-            ><img src="/src/assets/LOGO_webshopG8_Black.svg" alt="p"
+            ><img src="/src/assets/LOGO_webshopG8_Black.svg" alt="p" class="logo-hover transition-transform"
           /></a>
-          <button class="text-center ml-8" id="cart-button">
+          <button class="text-center custom-text-color hover-background-color p-1" id="cart-button">
             <a href="#"
               ><img
                 src="src/assets/shopping_bag.svg"
+
                 alt="Shopping cart"
                 class="w-6 mx-auto"
             /></a>
@@ -75,7 +79,7 @@
           <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
           <div
             id="slideover"
-            class="side-panel overflow-auto flex flex-col items-center gap-5 relative"
+            class="side-panel flex flex-col items-center relative"
           >
             <button id="close-button" class="absolute top-2 right-2">✖</button>
             <div class="flex items-center justify-between mt-7 mb-3 w-full">
@@ -91,13 +95,14 @@
             >
               Go to checkout
             </button>
+            </div>
           </div>
           </div>
         </nav>
 
         <div class="col-span-5 row-span-8 row-start-2 relative">
           <h1
-            class="absolute top-1/3 left-2/4 lg:left-1/3 md:left-[40%] transform -translate-x-1/2 -translate-y-1/2 text-4xl font-abril text-black"
+            class="absolute top-1/3 left-2/4 lg:left-1/3 md:left-[40%] transform -translate-x-1/2 -translate-y-1/2 text-4xl font-abril"
           >
             Clothes that suits you
           </h1>
@@ -113,21 +118,21 @@
           >
         </div>
         <footer
-          class="col-span-5 row-start-10 flex md:flex-row flex-col justify-around bg-stone-200 font-jost h-fit md:h-full"
+          class="col-span-5 row-start-10 flex md:flex-row flex-col justify-around font-jost h-fit md:h-full"
         >
           <ul class="m-auto text-center">
             <h3>Shop</h3>
             <li class="text-sm">
               <a
                 href="/products?category=men's%20clothing"
-                class="hover:bg-stone-300"
+                class="hover-background-color pl-1 pr-1"
                 >Men's clothing</a
               >
             </li>
             <li class="text-sm">
               <a
                 href="/products?category=women's%20clothing"
-                class="hover:bg-stone-300"
+                class="hover-background-color pl-1 pr-1"
                 >Women's clothing</a
               >
             </li>

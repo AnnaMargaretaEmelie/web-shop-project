@@ -139,6 +139,14 @@
   background-color: #f0f0f0;
 }
 
+.dark-background-color {
+  background-color: #333031;
+}
+
+.dark-border-color {
+  border-color: #333031;
+} 
+
 .hover-background-color:hover {
   background-color: #e9e5e3;
 }
@@ -163,10 +171,6 @@
   bottom: 0;
   width: 100%;
 }
-
- .active-link {
-  color: #333031;
-} 
 
 .truncate-title {
   display: -webkit-box;

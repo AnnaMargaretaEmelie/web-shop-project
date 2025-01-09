@@ -368,6 +368,7 @@ function removeProduct(index: number) {
   createCheckoutElement();
 }
 
+
 function createCheckoutElement() {
   const checkoutItemContainer = document.getElementById(
     'orderSummaryContainer'
@@ -395,6 +396,7 @@ function createCheckoutElement() {
     itemCountInput.addEventListener('change', () => {
       product.quantity = itemCountInput.valueAsNumber;
       saveProductModalListToLocalStorage();
+      createCheckoutElement();
     });
 
     const removeButton = checkoutElement.querySelector(
@@ -404,6 +406,18 @@ function createCheckoutElement() {
       removeProduct(index);
     });
   });
+  const divider = document.createElement("div");
+  divider.className = "w-full h-0.5 bg-stone-400 my-3";
+
+  checkoutItemContainer.appendChild(divider);
+
+  const totalElement = document.createElement("div");
+  totalElement.className = "grid grid-cols-[1fr_auto] items-center p-5 font-bold text-lg";
+  const totalPrice = calculateTotalPrice();
+  totalElement.innerHTML = `<span>Total:</span><span>$ ${totalPrice}</span>`;
+
+  checkoutItemContainer.appendChild(totalElement);
+  
 }
 
 createCheckoutElement();

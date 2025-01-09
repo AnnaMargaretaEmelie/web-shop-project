@@ -1,5 +1,6 @@
 import { OrderEntry } from '../data/models/orderModal';
-export const orderPlacedModal = (productModalList: any) => {
+import { ProductModal } from '../data/models/productModal';
+export const orderPlacedModal = (productModalList: OrderEntry) => {
   const orderModal = document.createElement('div') as HTMLDivElement;
   orderModal.classList.add(
     'fixed',
@@ -14,7 +15,7 @@ export const orderPlacedModal = (productModalList: any) => {
     'z-50'
   );
   const totalPrice = productModalList?.items.reduce(
-    (acc: number, item: any) => {
+    (acc: number, item: ProductModal) => {
       return acc + item.price * item.quantity;
     },
     0
@@ -27,7 +28,7 @@ export const orderPlacedModal = (productModalList: any) => {
         <div class="font-jost"> Order number: ${productModalList?.id}</div>
         <div class="flex flex-col gap-1.5 overflow-y-auto">
           ${productModalList?.items
-            .map((item: any) => {
+            .map((item: ProductModal) => {
               return `<div> <span class="border-b border-slate-400/70 mt-2">${item.title}</span> <br/> <span> $${item.price} x ${item.quantity} </span></div>`;
             })
             .join('')}

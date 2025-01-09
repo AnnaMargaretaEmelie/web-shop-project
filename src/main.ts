@@ -17,6 +17,7 @@ let itemCount = 1;
 export let productModalList: ProductModal[] =
   loadProductModalListFromLocalStorage();
 //för git
+//för git
 console.log(productModalList);
 
 export const setItemCount = (value: number) => {

@@ -14,40 +14,44 @@ export const createProduct = (product: ProductItem[]) => {
     const productCard = document.createElement("div");
     productCard.setAttribute("data-id", product.id.toString());
     productCard.classList.add(
-      "border",
-      "flex",
-      "flex-col",
-      "items-center",
-      "max-w-80",
-      "xl:min-w-80",
-      "background-color",
-      "text-slate-50",
-      "shadow-md",
-      "hover:scale-105",
-      "hover-border-beige",
-      "transition-transform",
-      "duration-300",
-      "ease-in-out",
-      "cursor-pointer",
-      "custom-text-color",
-      "gap-5"
+      'border',
+      'flex',
+      'flex-col',
+      'items-center',
+      'max-w-80',
+      'w-80',
+      'h-[500px]',
+      'xl:min-w-80',
+      'background-color',
+      'text-slate-50',
+      'shadow-md',
+      'hover:scale-105',
+      'hover-border-beige',
+      'transition-transform',
+      'duration-300',
+      'ease-in-out',
+      'cursor-pointer',
+      'gap-[5px]', 
+      'custom-text-color',
     );
     productCard.innerHTML = `
     <img src="${product.image}" alt="image of ${
       product.title
-    }" class="max-h-96 w-full" />
-    <div class="border-b border-black/10 shadow-md w-full pl-2 font-bold">${
+    }" class="h-96 w-full " />
+    <div class="w-full pl-2 truncate-title font-bold">${
       product.title || "Title"
     }</div>
-  <div>
-  <div class="border border-black rounded-full p-2 bg-black">
-  <img
+  <div class="w-full flex justify-end mt-2">
+   <div class="w-full pl-2">$${product.price || "Price"}</div>
+   <div class="mr-3">
+   <div class="border border-black rounded-full p-2">
+ <img
     src="src/assets/shopping_bag.svg"
     alt="Shopping cart"
-    class=" text-white p-4 w-6 h-6"
+    class="p-4 w-6 h-6"
   />
 </div>
-    <div class="w-full pl-2">$${product.price || "Price"}</div>
+</div>
   </div>
   `;
     document.getElementById("card-container")?.appendChild(productCard);
@@ -70,11 +74,10 @@ export const createProduct = (product: ProductItem[]) => {
         <img src="${product.image}" alt="image of ${
         product.title
       }" class="max-h-60 md:max-h-[450px]  w-full  object-contain" /> 
-        <div class="border-b border-black/10 shadow-md w-full pl-2">${
+        <div class="w-full pl-2 font-bold">${
           product.title || "Title"
         }</div>
-        <div class="w-full pl-2">${product.category || "Category"}</div>
-        <div class="w-full pl-2 my-1.5 max-h-24 2xl:max-h-full overflow-auto  shadow-inner">${
+        <div class="w-full pl-2 my-1.5 max-h-24 2xl:max-h-full overflow-auto">${
           product.description || "Description"
         }</div>
         <div class="w-full pl-2">$${product.price || "Price"}</div>

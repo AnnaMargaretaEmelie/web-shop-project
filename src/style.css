@@ -168,6 +168,16 @@
   color: #333031;
 } 
 
+.truncate-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
 @keyframes stroke {
   100% {
     stroke-dashoffset: 0;

@@ -41,28 +41,27 @@ export const decrementItemCount = () => {
     updateItemCountDisplay();
   }
 };
-  const productButton = document.getElementById('product-button');
-  const dropdownMenu = document.getElementById('dropdown-menu');
+const productButton = document.getElementById('product-button');
+const dropdownMenu = document.getElementById('dropdown-menu');
 
-  productButton?.addEventListener('mouseenter', () => {
-    showNavDropdown();
-    rotateArrow();
-  });
+productButton?.addEventListener('mouseenter', () => {
+  showNavDropdown();
+  rotateArrow();
+});
 
-  productButton?.addEventListener('mouseleave', () => {
-    setTimeout(() => {
-      if (!dropdownMenu?.matches(':hover')) {
-        hideNavDropdown();
-        rotateArrowBack();
-      }
-    }, 300);
-  });
+productButton?.addEventListener('mouseleave', () => {
+  setTimeout(() => {
+    if (!dropdownMenu?.matches(':hover')) {
+      hideNavDropdown();
+      rotateArrowBack();
+    }
+  }, 300);
+});
 
-  dropdownMenu?.addEventListener('mouseleave', () => {
-    hideNavDropdown();
-    rotateArrowBack();
-  });
-
+dropdownMenu?.addEventListener('mouseleave', () => {
+  hideNavDropdown();
+  rotateArrowBack();
+});
 
 document
   .getElementById('dropdown-menu')
@@ -177,8 +176,8 @@ export function saveProductModalListToLocalStorage() {
   localStorage.setItem('productModalList', JSON.stringify(productModalList));
 }
 
-document.getElementById("checkout-button")?.addEventListener("click", () => {
-  redirectTo("checkout.html");
+document.getElementById('checkout-button')?.addEventListener('click', () => {
+  redirectTo('checkout.html');
 });
 
 function createCartElement() {
@@ -188,9 +187,9 @@ function createCartElement() {
   cartContainer.innerHTML = '';
 
   if (productModalList.length === 0) {
-    const emptyMessage = document.createElement("div");
-    emptyMessage.classList.add("text-center");
-    emptyMessage.innerText = "Your cart is empty";
+    const emptyMessage = document.createElement('div');
+    emptyMessage.classList.add('text-center');
+    emptyMessage.innerText = 'Your cart is empty';
     cartContainer.appendChild(emptyMessage);
     return;
   }
@@ -279,7 +278,7 @@ function createCartElement() {
       `#close-button-${product.id}`
     ) as HTMLButtonElement;
     closeButton.addEventListener('click', () => {
-      const index = productModalList.findIndex(p => p.id === product.id);
+      const index = productModalList.findIndex((p) => p.id === product.id);
       if (index !== -1) {
         productModalList.splice(index, 1);
         saveProductModalListToLocalStorage();
@@ -360,7 +359,7 @@ function createCheckoutElement() {
       'grid grid-cols-[auto_1fr_auto_auto_auto] items-center gap-4 border-b border-gray-200 p-3';
 
     checkoutElement.innerHTML = `
-      <img src="${product.image}" alt="${product.title}" class="w-16 h-16 ml-3 object-cover"/>
+      <img src="${product.image}" alt="${product.title}" class="w-20 h-20 ml-3 object-contain border"/>
       <div class="font-medium">${product.title}<span>(${product.size})</span></div>
       <input type="number" value="${product.quantity}" id="item-count" class="w-12 text-center border border-gray-300 rounded-lg">
       <div class="font-medium">$${product.price}</div>
@@ -389,16 +388,20 @@ function createCheckoutElement() {
 createCheckoutElement();
 //#end region
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
   const currentPath = window.location.pathname;
-  const links = document.querySelectorAll("product-link") as NodeListOf<HTMLAnchorElement>;
+  const links = document.querySelectorAll(
+    'product-link'
+  ) as NodeListOf<HTMLAnchorElement>;
   links.forEach((link: HTMLAnchorElement) => {
     if (link.href.includes(currentPath)) {
-      link.classList.add("active-link");
+      link.classList.add('active-link');
     }
-    link.addEventListener("click", () => {
-      links.forEach((l: HTMLAnchorElement) => l.classList.remove("active-link"));
-      link.classList.add("active-link");
+    link.addEventListener('click', () => {
+      links.forEach((l: HTMLAnchorElement) =>
+        l.classList.remove('active-link')
+      );
+      link.classList.add('active-link');
     });
   });
 });

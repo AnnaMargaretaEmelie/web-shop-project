@@ -10,7 +10,7 @@
   <body>
     <div id="checkout-app" class="w-full h-screen">
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
-        <nav class="col-span-4 flex justify-between items-center p-4 font-jost">
+        <nav class="col-span-4 flex justify-between items-center p-4">
           <div class="relative md:ml-6">
             <div class="flex mr-10 custom-text-color p-1 hover-background-color pl-2 pr-2">
               <button
@@ -68,12 +68,10 @@
             <a href="#"
               ><img
                 src="src/assets/shopping_bag.svg"
-
-                alt="Shopping cart"
-                class="w-6 mx-auto"
-
+                alt="Varukorg"
+                class="w-7 mx-auto"
             /></a>
-            <p class="text-xs text- font-jost md:text-sm">Shopping cart</p>
+            <p class="text-xs md:text-sm">Shopping cart</p>
           </button>
           <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
           <div
@@ -81,10 +79,8 @@
             class="side-panel flex flex-col items-center relative"
           >
             <button id="close-button" class="absolute top-2 right-2">✖</button>
-
-            <div class="flex items-center justify-between mt-7 mb-3 w-full">
-              <h2 class="flex-grow text-center font-jost">Shopping cart</h2>
-
+            <div class="flex items-center justify-between mt-5  w-full">
+              <h2 class="flex-grow text-center">Shopping cart</h2>
             </div>
             <hr class="border-t border-black w-full mt-5" />
             <div id="cartElement-container" class="overflow-auto"></div>
@@ -92,7 +88,7 @@
               <div class="flex  flex-col w-full background-color">
             <div id="totalPrice-container" class="flex justify-between w-full pl-4 pr-4 pt-4 font-bold"></div>
             <button
-              class="bg-black hover:bg-gray-900 text-white font-jost py-2 px-4 rounded mb-5"
+              class="hover:bg-gray-900 text-white py-2 px-4 rounded mb-5 w-48 h-9 self-center mt-7" style="background-color: #333031;"
               id="checkout-button"
             >
               Go to checkout
@@ -107,20 +103,20 @@
           <div class="bg-stone-300 md:w-2/3 drop-shadow-lg h-max">
             <div class="flex items-center justify-center p-5">
               <button
-                class="border-b border-r border-slate-400 bg-blue-300 px-2 rounded-sm hover:bg-blue-400 hover:border-slate-600 font-jost"
+                class="border-b border-r border-slate-400 bg-blue-300 px-2 rounded-sm hover:bg-blue-400 hover:border-slate-600"
                 id="checkoutButton"
               >
                 Checkout
               </button>
               <button
-                class="border-r border-b border-slate-400 bg-blue-300 px-2 rounded-sm hover:bg-blue-400 hover:border-slate-600 font-jost"
+                class="border-r border-b border-slate-400 bg-blue-300 px-2 rounded-sm hover:bg-blue-400 hover:border-slate-600"
                 id="orderHistoryButton"
               >
                 Orderhistory
               </button>
             </div>
             <div class="hidden" id="orderHistory">
-              <div class="bg-stone-100 m-0 md:m-5 grid gap-4 grid-cols-7 font-jost">
+              <div class="bg-stone-100 m-0 md:m-5 grid gap-4 grid-cols-7">
                 <h2 class="mt-10 mb-5 text-xl col-span-7">Order History</h2>
                 <div class="w-full h-0.5 bg-stone-400 col-span-6"></div>
                 <div
@@ -135,15 +131,15 @@
               class="bg-stone-100 m-0 md:m-5 grid gap-4 grid-cols-7"
               id="checkout-summary"
             >
-              <h2 class="mt-10 mb-5 text-xl col-span-7 font-jost">Order summary</h2>
+              <h2 class="mt-10 mb-5 text-xl col-span-7">Order summary</h2>
               <div class="w-full h-0.5 bg-stone-400 col-span-6"></div>
-              <div id="orderSummaryContainer" class="col-span-7 font-jost">
+              <div id="orderSummaryContainer" class="col-span-7">
               </div>
               <div class="w-full h-0.5 bg-stone-400 col-span-6"></div>
             </div>
 
             <div
-              class="bg-stone-100 m-0 md:m-5 p-0 md:p-5 font-jost"
+              class="bg-stone-100 m-0 md:m-5 p-0 md:p-5"
               id="checkout-form-container"
             >
               <h2 class="mt-10 text-xl">Your information</h2>
@@ -272,7 +268,7 @@
           </div>
         </div>
         <footer
-          class="col-span-5 row-start-10 flex md:flex-row flex-col justify-around bg-stone-200 h-fit font-jost md:h-full"
+          class="col-span-5 row-start-10 flex md:flex-row flex-col justify-around bg-stone-200 h-fit md:h-full"
         >
          <ul class="m-auto text-center">
             <h3>Shop</h3>

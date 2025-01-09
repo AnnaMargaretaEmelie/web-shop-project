@@ -20,21 +20,21 @@ export const orderPlacedModal = (productModalList: any) => {
     0
   );
   orderModal.innerHTML = `
-    <div class="bg-slate-200 p-4 rounded-lg max-w-72 font-jost md:max-w-[900px]  max-h-[650px] md:max-h-[950px] ">
+    <div class="bg-slate-200 p-4 rounded-lg max-w-72 md:max-w-[900px]  max-h-[650px] md:max-h-[950px] ">
     <svg class="checkmark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52"><circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/><path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/></svg>
-      <h1 class="text-center text-2xl">Order Placed</h1>
-        <p class="text-center mb-2">Your order has been placed successfully!</p>
+      <h1 class="text-center text-2xl font-abril">Order Placed</h1>
+        <p>Your order has been placed successfully!</p>
         <div> Order number: ${productModalList?.id}</div>
         <div class="flex flex-col gap-1.5 overflow-y-auto">
           ${productModalList?.items
             .map((item: any) => {
-              return `<div> <span class="border-b border-slate-400/70 mt-2">${item.title}</span> <br/> <span class="font-bold "> ${item.price} kr x ${item.quantity} </span></div>`;
+              return `<div> <span class="font-abril border-b border-slate-400/70 mt-2">${item.title}</span> <br/> <span class="font-bold "> ${item.price} kr x ${item.quantity} </span></div>`;
             })
             .join('')}
         </div>
         <p class="text-right">Total: ${Math.round(totalPrice)} kr</p>
-        <p class="border-t mt-2">Thank you for shopping with us!</p>
-      <button class=" bg-orange-300 border border-slate-800/50 shadow-md px-2 hover:border-slate-600/50 hover:bg-orange-400 mt-2" id="close-button">Close</button>
+        <p class="font-abril border-t mt-2">Thank you for shopping with us!</p>
+      <button class="font-abril bg-orange-300 border border-slate-800/50 shadow-md px-2 hover:border-slate-600/50 hover:bg-orange-400 mt-2" id="close-button">Close</button>
     </div>
   `;
   document.body.appendChild(orderModal);

@@ -119,15 +119,22 @@ export const createProduct = (product: ProductItem[]) => {
           const selectedSize = document.querySelector(
             'input[name="s-size"]:checked'
           )?.id;
-          productModalList.push({
-            id: product.id.toString(),
-            title: product.title,
-            price: product.price,
-            description: product.description,
-            image: product.image,
-            quantity: quantity,
-            size: selectedSize,
-          } as ProductModal);
+          const existingProductIndex = productModalList.findIndex(
+            (p) => p.id === product.id.toString() && p.size === selectedSize
+          );
+          if (existingProductIndex !== -1) {
+            productModalList[existingProductIndex].quantity += quantity;
+          } else {
+            productModalList.push({
+              id: product.id.toString(),
+              title: product.title,
+              price: product.price,
+              description: product.description,
+              image: product.image,
+              quantity: quantity,
+              size: selectedSize,
+            } as ProductModal);
+          }
           saveProductModalListToLocalStorage();
           console.log(productModalList);
           setItemCount(1);

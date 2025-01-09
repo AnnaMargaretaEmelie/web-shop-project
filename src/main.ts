@@ -146,7 +146,6 @@ form?.addEventListener('submit', (e) => {
     }
     orderPlacedModal(newOrderEntry);
     localStorage.setItem('order', JSON.stringify(orderList));
-    orderHistoryElement();
     productModalList = [];
     localStorage.removeItem('productModalList');
     createCheckoutElement();
@@ -350,6 +349,7 @@ document.getElementById('orderHistoryButton')?.addEventListener('click', () => {
   document.getElementById('orderHistory')?.classList.remove('hidden');
   document.getElementById('checkout-summary')?.classList.add('hidden');
   document.getElementById('checkout-form-container')?.classList.add('hidden');
+  orderHistoryElement();
 });
 
 document.getElementById('checkoutButton')?.addEventListener('click', () => {
@@ -359,8 +359,6 @@ document.getElementById('checkoutButton')?.addEventListener('click', () => {
     .getElementById('checkout-form-container')
     ?.classList.remove('hidden');
 });
-
-orderHistoryElement();
 
 //#region Item display function
 

@@ -1,12 +1,14 @@
+import { ProductModal } from '../data/models/productModal';
+import { OrderEntry } from './../data/models/orderModal';
 export const orderHistoryElement = () => {
   const orderHistoryContainer = document.getElementById(
     'orderHistoryContainer'
   ) as HTMLDivElement;
   orderHistoryContainer.innerHTML = '';
   const orderList = localStorage.getItem('order');
-  const orderListArray = orderList ? JSON.parse(orderList) : [];
+  const orderListArray: OrderEntry[] = orderList ? JSON.parse(orderList) : [];
   console.log(orderListArray);
-  orderListArray.forEach((order: any) => {
+  orderListArray.forEach((order: OrderEntry) => {
     const [date, time] = order.timePurchased.split('T');
     const formattedTime = time.slice(0, 5);
     const formattedDateTime = `${date} ${formattedTime}`;
@@ -18,7 +20,7 @@ export const orderHistoryElement = () => {
       <ul>
     `;
 
-    order.items.forEach((item: any) => {
+    order.items.forEach((item: ProductModal) => {
       orderElement.innerHTML += `
         <li>${item.title} - ${item.quantity} - ${item.size}</li>
       `;

@@ -1,18 +1,18 @@
-import { ProductItem } from "./data/models/product";
+import { ProductItem } from '../data/models/product';
 import {
   incrementItemCount,
   decrementItemCount,
   productModalList,
   setItemCount,
   getItemCount,
-} from "./main";
-import { ProductModal } from "./data/models/productModal";
-import { saveProductModalListToLocalStorage } from "./main";
+} from '../main';
+import { ProductModal } from '../data/models/productModal';
+import { saveProductModalListToLocalStorage } from '../helpers/localStorageFunctions';
 
 export const createProduct = (product: ProductItem[]) => {
   product?.forEach((product) => {
-    const productCard = document.createElement("div");
-    productCard.setAttribute("data-id", product.id.toString());
+    const productCard = document.createElement('div');
+    productCard.setAttribute('data-id', product.id.toString());
     productCard.classList.add(
       'border',
       'flex',
@@ -31,18 +31,18 @@ export const createProduct = (product: ProductItem[]) => {
       'duration-300',
       'ease-in-out',
       'cursor-pointer',
-      'gap-[5px]', 
-      'custom-text-color',
+      'gap-[5px]',
+      'custom-text-color'
     );
     productCard.innerHTML = `
     <img src="${product.image}" alt="image of ${
       product.title
     }" class="h-96 w-full " />
     <div class="w-full pl-2 truncate-title font-bold">${
-      product.title || "Title"
+      product.title || 'Title'
     }</div>
   <div class="w-full flex justify-end mt-2">
-   <div class="w-full pl-2">$${product.price || "Price"}</div>
+   <div class="w-full pl-2">$${product.price || 'Price'}</div>
    <div class="mr-3">
    <div class="border dark-border-color dark-background-color rounded-full p-2 hover-background-color hover-border-beige transition-transform">
  <img
@@ -55,41 +55,38 @@ export const createProduct = (product: ProductItem[]) => {
 </div>
   </div>
   `;
-  
-    document.getElementById("card-container")?.appendChild(productCard);
-     const cartIcon = productCard.querySelector(`#cart-icon`);
-     cartIcon?.addEventListener("mouseenter", () => {
-       cartIcon.setAttribute("src", "/src/assets/shopping_bag.svg");
-     });
-     cartIcon?.addEventListener("mouseleave", () => {
-       cartIcon.setAttribute("src", "/src/assets/shopping_bag-white.svg");
-     });
-    productCard.addEventListener("click", () => {
-      const productModal = document.createElement("div");
+    document.getElementById('card-container')?.appendChild(productCard);
+    const cartIcon = productCard.querySelector(`#cart-icon`);
+    cartIcon?.addEventListener('mouseenter', () => {
+      cartIcon.setAttribute('src', '/src/assets/shopping_bag.svg');
+    });
+    cartIcon?.addEventListener('mouseleave', () => {
+      cartIcon.setAttribute('src', '/src/assets/shopping_bag-white.svg');
+    });
+    productCard.addEventListener('click', () => {
+      const productModal = document.createElement('div');
       productModal.classList.add(
-        "fixed",
-        "top-0",
-        "left-0",
-        "w-full",
-        "h-full",
-        "bg-black/50",
-        "flex",
-        "justify-center",
-        "items-center",
-        "z-50"
+        'fixed',
+        'top-0',
+        'left-0',
+        'w-full',
+        'h-full',
+        'bg-black/50',
+        'flex',
+        'justify-center',
+        'items-center',
+        'z-50'
       );
       productModal.innerHTML = `
       <div class="bg-white p-4 rounded-lg max-w-72 md:max-w-[900px]  max-h-[650px] md:max-h-[950px]">
         <img src="${product.image}" alt="image of ${
         product.title
       }" class="max-h-60 md:max-h-[450px]  w-full  object-contain" /> 
-        <div class="w-full pl-2 font-bold">${
-          product.title || "Title"
-        }</div>
+        <div class="w-full pl-2 font-bold">${product.title || 'Title'}</div>
         <div class="w-full pl-2 my-1.5 max-h-24 2xl:max-h-full overflow-auto">${
-          product.description || "Description"
+          product.description || 'Description'
         }</div>
-        <div class="w-full pl-2">$${product.price || "Price"}</div>
+        <div class="w-full pl-2">$${product.price || 'Price'}</div>
         <div class="select-size flex" >
             <input type="radio" name="s-size" id="small" checked/>
             <input type="radio" name="s-size" id="medium" />
@@ -112,15 +109,15 @@ export const createProduct = (product: ProductItem[]) => {
       </div>
     `;
       productModal
-        .querySelector("#increment-item-count-btn")
-        ?.addEventListener("click", () => {
+        .querySelector('#increment-item-count-btn')
+        ?.addEventListener('click', () => {
           incrementItemCount();
         });
       productModal
-        .querySelector("#decrement-item-count-btn")
-        ?.addEventListener("click", decrementItemCount);
+        .querySelector('#decrement-item-count-btn')
+        ?.addEventListener('click', decrementItemCount);
       document.body.appendChild(productModal);
-      productModal.addEventListener("click", (e) => {
+      productModal.addEventListener('click', (e) => {
         if (e.target === productModal) {
           setItemCount(1);
           productModal.remove();
@@ -128,15 +125,15 @@ export const createProduct = (product: ProductItem[]) => {
       });
 
       productModal
-        .querySelector(".bg-red-500")
-        ?.addEventListener("click", () => {
+        .querySelector('.bg-red-500')
+        ?.addEventListener('click', () => {
           setItemCount(1);
           productModal.remove();
         });
 
       productModal
-        .querySelector(".bg-orange-500")
-        ?.addEventListener("click", () => {
+        .querySelector('.bg-orange-500')
+        ?.addEventListener('click', () => {
           const quantity = parseInt(getItemCount().toString(), 10);
           const selectedSize = document.querySelector(
             'input[name="s-size"]:checked'

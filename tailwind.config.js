@@ -12,6 +12,9 @@ export default {
         jost: ['"Jost"', "sans-serif"],
         abril: ['"Abril Fatface"', "serif"],
       },
+      colors: {
+        customDark: "#333031",
+      },
     },
   },
   plugins: [],

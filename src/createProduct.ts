@@ -1,59 +1,69 @@
-import { ProductItem } from './data/models/product';
+import { ProductItem } from "./data/models/product";
 import {
   incrementItemCount,
   decrementItemCount,
   productModalList,
   setItemCount,
   getItemCount,
-} from './main';
-import { ProductModal } from './data/models/productModal';
-import { saveProductModalListToLocalStorage } from './main';
+} from "./main";
+import { ProductModal } from "./data/models/productModal";
+import { saveProductModalListToLocalStorage } from "./main";
 
 export const createProduct = (product: ProductItem[]) => {
   product?.forEach((product) => {
-    const productCard = document.createElement('div');
-    productCard.setAttribute('data-id', product.id.toString());
+    const productCard = document.createElement("div");
+    productCard.setAttribute("data-id", product.id.toString());
     productCard.classList.add(
-      'border',
-      'flex',
-      'flex-col',
-      'items-center',
-      'max-w-80',
-      'xl:min-w-80',
-      'bg-orange-500',
-      'text-slate-50',
-      'shadow-md',
-      'hover:scale-105',
-      'hover:border-orange-500',
-      'transition-transform',
-      'duration-300',
-      'ease-in-out',
-      'cursor-pointer'
+      "border",
+      "flex",
+      "flex-col",
+      "items-center",
+      "max-w-80",
+      "xl:min-w-80",
+      "background-color",
+      "text-slate-50",
+      "shadow-md",
+      "hover:scale-105",
+      "hover-border-beige",
+      "transition-transform",
+      "duration-300",
+      "ease-in-out",
+      "cursor-pointer",
+      "custom-text-color",
+      "gap-5"
     );
     productCard.innerHTML = `
     <img src="${product.image}" alt="image of ${
       product.title
     }" class="max-h-96 w-full" />
-    <div class="border-b border-black/10 shadow-md w-full pl-2">${
-      product.title || 'Title'
+    <div class="border-b border-black/10 shadow-md w-full pl-2 font-bold">${
+      product.title || "Title"
     }</div>
-    <div class="w-full pl-2">${product.category || 'Category'}</div>
-    <div class="w-full pl-2">$${product.price || 'Price'}</div>
+  <div>
+  <div class="border border-black rounded-full p-2 bg-black">
+  <img
+    src="src/assets/shopping_bag.svg"
+    alt="Shopping cart"
+    class=" text-white p-4 w-6 h-6"
+  />
+</div>
+    <div class="w-full pl-2">$${product.price || "Price"}</div>
+  </div>
   `;
-    document.getElementById('card-container')?.appendChild(productCard);
-    productCard.addEventListener('click', () => {
-      const productModal = document.createElement('div');
+    document.getElementById("card-container")?.appendChild(productCard);
+    productCard.addEventListener("click", () => {
+      const productModal = document.createElement("div");
       productModal.classList.add(
-        'fixed',
-        'top-0',
-        'left-0',
-        'w-full',
-        'h-full',
-        'bg-black/50',
-        'flex',
-        'justify-center',
-        'items-center',
-        'z-50'
+        "fixed",
+        "top-0",
+        "left-0",
+        "w-full",
+        "h-full",
+        "bg-black/50",
+        "flex",
+        "justify-center",
+        "items-center",
+        "z-50"
       );
       productModal.innerHTML = `
       <div class="bg-white p-4 rounded-lg max-w-72 md:max-w-[900px]  max-h-[650px] md:max-h-[950px]">
@@ -61,13 +71,13 @@ export const createProduct = (product: ProductItem[]) => {
         product.title
       }" class="max-h-60 md:max-h-[450px]  w-full  object-contain" /> 
         <div class="border-b border-black/10 shadow-md w-full pl-2">${
-          product.title || 'Title'
+          product.title || "Title"
         }</div>
-        <div class="w-full pl-2">${product.category || 'Category'}</div>
+        <div class="w-full pl-2">${product.category || "Category"}</div>
         <div class="w-full pl-2 my-1.5 max-h-24 2xl:max-h-full overflow-auto  shadow-inner">${
-          product.description || 'Description'
+          product.description || "Description"
         }</div>
-        <div class="w-full pl-2">$${product.price || 'Price'}</div>
+        <div class="w-full pl-2">$${product.price || "Price"}</div>
         <div class="select-size flex" >
             <input type="radio" name="s-size" id="small" checked/>
             <input type="radio" name="s-size" id="medium" />
@@ -90,15 +100,15 @@ export const createProduct = (product: ProductItem[]) => {
       </div>
     `;
       productModal
-        .querySelector('#increment-item-count-btn')
-        ?.addEventListener('click', () => {
+        .querySelector("#increment-item-count-btn")
+        ?.addEventListener("click", () => {
           incrementItemCount();
         });
       productModal
-        .querySelector('#decrement-item-count-btn')
-        ?.addEventListener('click', decrementItemCount);
+        .querySelector("#decrement-item-count-btn")
+        ?.addEventListener("click", decrementItemCount);
       document.body.appendChild(productModal);
-      productModal.addEventListener('click', (e) => {
+      productModal.addEventListener("click", (e) => {
         if (e.target === productModal) {
           setItemCount(1);
           productModal.remove();
@@ -106,15 +116,15 @@ export const createProduct = (product: ProductItem[]) => {
       });
 
       productModal
-        .querySelector('.bg-red-500')
-        ?.addEventListener('click', () => {
+        .querySelector(".bg-red-500")
+        ?.addEventListener("click", () => {
           setItemCount(1);
           productModal.remove();
         });
 
       productModal
-        .querySelector('.bg-orange-500')
-        ?.addEventListener('click', () => {
+        .querySelector(".bg-orange-500")
+        ?.addEventListener("click", () => {
           const quantity = parseInt(getItemCount().toString(), 10);
           const selectedSize = document.querySelector(
             'input[name="s-size"]:checked'

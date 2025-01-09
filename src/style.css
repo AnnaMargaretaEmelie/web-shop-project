@@ -143,6 +143,9 @@
   background-color: #e9e5e3;
 }
 
+.hover-border-beige:hover {
+  border-color: #e9e5e3;
+}
 .rotate-90 {
   transform: rotate(90deg);
 }

@@ -7,7 +7,7 @@
     <script src="/src/main.ts" type="module" defer></script>
     <title>WebshopG8-checkout</title>
   </head>
-  <body>
+  <body class="font-jost">
     <div id="checkout-app" class="w-full h-screen">
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
         <nav class="col-span-4 flex justify-between items-center p-4">
@@ -87,22 +87,26 @@
             class="side-panel flex flex-col items-center relative"
           >
             <button id="close-button" class="absolute top-2 right-2">✖</button>
-            <div class="flex items-center justify-between mt-5  w-full">
-              <h2 class="flex-grow text-center">Shopping cart</h2>
+
+            <div class="flex items-center justify-between mt-7 mb-3 w-full">
+              <h2 class="flex-grow text-center font-jost">Shopping cart</h2>
             </div>
             <hr class="border-t border-black w-full mt-5" />
             <div id="cartElement-container" class="overflow-auto"></div>
-            <div class=" flex flex-col gap-5 w-full items-center fixed-bottom">
-              <div class="flex  flex-col w-full background-color">
-            <div id="totalPrice-container" class="flex justify-between w-full pl-4 pr-4 pt-4 font-bold"></div>
-            <button
-              class="hover:bg-gray-900 text-white py-2 px-4 rounded mb-5 w-48 h-9 self-center mt-7" style="background-color: #333031;"
-              id="checkout-button"
-            >
-              Go to checkout
-            </button>
+            <div class="flex flex-col gap-5 w-full items-center fixed-bottom">
+              <div class="flex flex-col w-full background-color">
+                <div
+                  id="totalPrice-container"
+                  class="flex justify-between w-full pl-4 pr-4 pt-4 font-bold"
+                ></div>
+                <button
+                  class="bg-black hover:bg-gray-900 text-white font-jost py-2 px-4 rounded mb-5"
+                  id="checkout-button"
+                >
+                  Go to checkout
+                </button>
+              </div>
             </div>
-          </div>
           </div>
         </nav>
         <div

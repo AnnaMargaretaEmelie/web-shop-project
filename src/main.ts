@@ -270,8 +270,23 @@ function createCartElement() {
       `#size-select-${product.id}`
     ) as HTMLSelectElement;
     sizeSelect.addEventListener('change', () => {
-      product.size = sizeSelect.value;
+      const newSize = sizeSelect.value;
+      const existingProductIndex = productModalList.findIndex(
+        (p) => p.id === product.id && p.size === newSize
+      );
+      if (existingProductIndex !== -1) {
+        productModalList[existingProductIndex].quantity += product.quantity;
+        const currentIndex = productModalList.findIndex(
+          (p) => p.id === product.id && p.size === product.size
+        );
+        if (currentIndex !== -1) {
+          productModalList.splice(currentIndex, 1);
+        }
+      } else {
+        product.size = newSize;
+      }
       saveProductModalListToLocalStorage();
+      createCartElement();
     });
 
     const closeButton = productElement.querySelector(

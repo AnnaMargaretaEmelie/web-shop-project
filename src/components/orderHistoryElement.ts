@@ -2,6 +2,7 @@ export const orderHistoryElement = () => {
   const orderHistoryContainer = document.getElementById(
     'orderHistoryContainer'
   ) as HTMLDivElement;
+  orderHistoryContainer.innerHTML = '';
   const orderList = localStorage.getItem('order');
   const orderListArray = orderList ? JSON.parse(orderList) : [];
   console.log(orderListArray);

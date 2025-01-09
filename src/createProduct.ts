@@ -19,6 +19,8 @@ export const createProduct = (product: ProductItem[]) => {
       'flex-col',
       'items-center',
       'max-w-80',
+      'w-80',
+      'h-[500px]',
       'xl:min-w-80',
       'bg-orange-500',
       'text-slate-50',
@@ -28,12 +30,13 @@ export const createProduct = (product: ProductItem[]) => {
       'transition-transform',
       'duration-300',
       'ease-in-out',
-      'cursor-pointer'
+      'cursor-pointer',
+      'gap-[5px]'
     );
     productCard.innerHTML = `
     <img src="${product.image}" alt="image of ${
       product.title
-    }" class="max-h-96 w-full" />
+    }" class="h-96 w-full " />
     <div class="border-b border-black/10 shadow-md w-full pl-2">${
       product.title || 'Title'
     }</div>

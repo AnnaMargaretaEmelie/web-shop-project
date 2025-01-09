@@ -148,6 +148,7 @@ form?.addEventListener('submit', (e) => {
     localStorage.setItem('order', JSON.stringify(orderList));
     productModalList = [];
     localStorage.removeItem('productModalList');
+    createCheckoutElement();
 
     form.reset();
   } else {
@@ -348,6 +349,7 @@ document.getElementById('orderHistoryButton')?.addEventListener('click', () => {
   document.getElementById('orderHistory')?.classList.remove('hidden');
   document.getElementById('checkout-summary')?.classList.add('hidden');
   document.getElementById('checkout-form-container')?.classList.add('hidden');
+  orderHistoryElement();
 });
 
 document.getElementById('checkoutButton')?.addEventListener('click', () => {
@@ -358,8 +360,6 @@ document.getElementById('checkoutButton')?.addEventListener('click', () => {
     ?.classList.remove('hidden');
 });
 
-orderHistoryElement();
-
 //#region Item display function
 
 function removeProduct(index: number) {
@@ -367,7 +367,6 @@ function removeProduct(index: number) {
   saveProductModalListToLocalStorage();
   createCheckoutElement();
 }
-
 
 function createCheckoutElement() {
   const checkoutItemContainer = document.getElementById(
@@ -406,18 +405,18 @@ function createCheckoutElement() {
       removeProduct(index);
     });
   });
-  const divider = document.createElement("div");
-  divider.className = "w-full h-0.5 bg-stone-400 my-3";
+  const divider = document.createElement('div');
+  divider.className = 'w-full h-0.5 bg-stone-400 my-3';
 
-  checkoutItemContainer.appendChild(divider);
+  checkoutItemContainer?.appendChild(divider);
 
-  const totalElement = document.createElement("div");
-  totalElement.className = "grid grid-cols-[1fr_auto] items-center p-5 font-bold text-lg";
+  const totalElement = document.createElement('div');
+  totalElement.className =
+    'grid grid-cols-[1fr_auto] items-center p-5 font-bold text-lg';
   const totalPrice = calculateTotalPrice();
   totalElement.innerHTML = `<span>Total:</span><span>$ ${totalPrice}</span>`;
 
-  checkoutItemContainer.appendChild(totalElement);
-  
+  checkoutItemContainer?.appendChild(totalElement);
 }
 
 createCheckoutElement();

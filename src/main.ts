@@ -278,8 +278,15 @@ function createCartElement() {
       `#close-button-${product.id}`
     ) as HTMLButtonElement;
     closeButton.addEventListener('click', () => {
-      const index = productModalList.findIndex((p) => p.id === product.id);
+      const index = productModalList.findIndex(
+        (p) =>
+          p.id === product.id &&
+          p.size === product.size &&
+          p.quantity === product.quantity
+      );
       if (index !== -1) {
+        console.log('removing product', product);
+        console.log(index + ' removed');
         productModalList.splice(index, 1);
         saveProductModalListToLocalStorage();
         createCartElement();

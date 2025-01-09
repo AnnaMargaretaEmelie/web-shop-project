@@ -44,17 +44,25 @@ export const createProduct = (product: ProductItem[]) => {
   <div class="w-full flex justify-end mt-2">
    <div class="w-full pl-2">$${product.price || 'Price'}</div>
    <div class="mr-3">
-   <div class="border border-black rounded-full p-2">
+   <div class="border dark-border-color dark-background-color rounded-full p-2 hover-background-color hover-border-beige transition-transform">
  <img
-    src="src/assets/shopping_bag.svg"
+    src="/src/assets/shopping_bag-white.svg"
     alt="Shopping cart"
-    class="p-4 w-6 h-6"
+    class=" w-8 h-6"
+    id="cart-icon"
   />
 </div>
 </div>
   </div>
   `;
     document.getElementById('card-container')?.appendChild(productCard);
+    const cartIcon = productCard.querySelector(`#cart-icon`);
+    cartIcon?.addEventListener('mouseenter', () => {
+      cartIcon.setAttribute('src', '/src/assets/shopping_bag.svg');
+    });
+    cartIcon?.addEventListener('mouseleave', () => {
+      cartIcon.setAttribute('src', '/src/assets/shopping_bag-white.svg');
+    });
     productCard.addEventListener('click', () => {
       const productModal = document.createElement('div');
       productModal.classList.add(

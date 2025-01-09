@@ -139,6 +139,14 @@
   background-color: #f0f0f0;
 }
 
+.dark-background-color {
+  background-color: #333031;
+}
+
+.dark-border-color {
+  border-color: #333031;
+} 
+
 .hover-background-color:hover {
   background-color: #e9e5e3;
 }
@@ -151,7 +159,7 @@
 }
 
 .transition-transform {
-  transition: transform 0.2s ease-in-out; /* Gör roteringen långsammare och smooth */
+  transition: transform 0.2s ease-in-out; 
 }
 
 .logo-hover:hover {
@@ -164,10 +172,6 @@
   width: 100%;
 }
 
- .active-link {
-  color: #333031;
-} 
-
 .truncate-title {
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -176,6 +180,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: normal;
+}
+
+.hover-image:hover {
+  background-image: url('/src/assets/shopping_bag.svg'); 
 }
 
 @keyframes stroke {

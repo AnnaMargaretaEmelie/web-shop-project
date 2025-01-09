@@ -143,6 +143,9 @@
   background-color: #e9e5e3;
 }
 
+.hover-border-beige:hover {
+  border-color: #e9e5e3;
+}
 .rotate-90 {
   transform: rotate(90deg);
 }
@@ -164,6 +167,16 @@
  .active-link {
   color: #333031;
 } 
+
+.truncate-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
 
 @keyframes stroke {
   100% {

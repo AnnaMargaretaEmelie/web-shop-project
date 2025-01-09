@@ -159,7 +159,7 @@
 }
 
 .transition-transform {
-  transition: transform 0.2s ease-in-out; /* Gör roteringen långsammare och smooth */
+  transition: transform 0.2s ease-in-out; 
 }
 
 .logo-hover:hover {
@@ -180,6 +180,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: normal;
+}
+
+.hover-image:hover {
+  background-image: url('/src/assets/shopping_bag.svg'); 
 }
 
 @keyframes stroke {

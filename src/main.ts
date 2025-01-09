@@ -146,8 +146,10 @@ form?.addEventListener('submit', (e) => {
     }
     orderPlacedModal(newOrderEntry);
     localStorage.setItem('order', JSON.stringify(orderList));
+    orderHistoryElement();
     productModalList = [];
     localStorage.removeItem('productModalList');
+    createCheckoutElement();
 
     form.reset();
   } else {

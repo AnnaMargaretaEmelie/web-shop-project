@@ -60,10 +60,10 @@ export const createProduct = (product: ProductItem[]) => {
         <img src="${product.image}" alt="image of ${
         product.title
       }" class="max-h-60 md:max-h-[450px]  w-full  object-contain" /> 
-        <div class="border-b border-black/10 shadow-md w-full pl-2 font-semibold">${
+        <div class="border-b border-black/10 shadow-md w-full pl-2">${
           product.title || 'Title'
         }</div>
-        <div class="w-full pl-2 font-xs">${product.category || 'Category'}</div>
+        <div class="w-full pl-2">${product.category || 'Category'}</div>
         <div class="w-full pl-2 my-1.5 max-h-24 2xl:max-h-full overflow-auto  shadow-inner">${
           product.description || 'Description'
         }</div>

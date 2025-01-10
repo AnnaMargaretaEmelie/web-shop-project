@@ -104,8 +104,8 @@ export const createProduct = (product: ProductItem[]) => {
         <button id="increment-item-count-btn" class="text-2xl">+</button>
         
 
-        <button  class="bg-orange-500 text-slate-50 p-2 rounded-lg mt-2" id="add-to-cart-btn">Add to cart</button>
-        <button  class="bg-red-500 text-slate-50 p-2 rounded-lg mt-2">Close</button>
+        <button  class="bg-customDark text-slate-50 p-2 rounded-lg mt-2" id="add-to-cart-btn">Add to cart</button>
+        <button  class="bg-customDark text-slate-50 p-2 rounded-lg mt-2" id="close-product-btn">Close</button>
       </div>
     `;
       productModal
@@ -125,14 +125,14 @@ export const createProduct = (product: ProductItem[]) => {
       });
 
       productModal
-        .querySelector('.bg-red-500')
+        .querySelector('#close-product-btn')
         ?.addEventListener('click', () => {
           setItemCount(1);
           productModal.remove();
         });
 
       productModal
-        .querySelector('.bg-orange-500')
+        .querySelector('#add-to-cart-btn')
         ?.addEventListener('click', () => {
           const quantity = parseInt(getItemCount().toString(), 10);
           const selectedSize = document.querySelector(

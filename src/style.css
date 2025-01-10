@@ -1,3 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.spinner {
+  width: 100px;
+  height: 100px;
+  border: 10px solid rgba(0, 0, 0, 0.1);
+  border-top: 10px solid #3498db;
+  border-radius: 50%;
+  animation: spin 2s linear infinite;
+  position: absolute;
+  top: calc(50% - 50px);
+  left: calc(50% - 50px);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+    border-top: 10px solid #13b664;
+  }
+  to {
+    transform: rotate(360deg);
+    border-top: 10px solid #3609b1;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.overlay_active {
+  display: block;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(8, 8, 8, 0.4);
+  backdrop-filter: blur(5px);
+  transition: opacity 0.3s ease;
+  z-index: 90;
+}
+
+.side-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 450px;
+  background-color: white;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 100;
+}
+@media screen and (max-width: 768px) {
+  .side-panel {
+    width: 380px;
+  }
+}
+
+.slideover_active {
+  transform: translateX(0);
+}
+
+.select-size input {
+  display: none;
+}
+
+.item-size-label {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  border: 1px solid #ddd;
+  line-height: 50px;
+  cursor: pointer;
+}
+
+#small:checked ~ label[for='small'],
+#medium:checked ~ label[for='medium'],
+#large:checked ~ label[for='large'],
+#x-large:checked ~ label[for='x-large'],
+#xx-large:checked ~ label[for='xx-large'] {
+  background: #e9e5e3;
+  color: black;
+}
+
+.checkmark__circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke-miterlimit: 10;
+  stroke: green;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 2;
+  stroke: green;
+  stroke-miterlimit: 10;
+  margin: 10% auto;
+  box-shadow: inset 0px 0px 0px #7ac142;
+  animation: fill 0.4s ease-in-out 0.4s forwards,
+    scale 0.3s ease-in-out 0.9s both;
+}
+
+.checkmark__check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+.custom-text-color {
+  color: #333031;
+}
+
+.hover-custom-text-color:hover {
+  color: #333031;
+}
+
+.lighter-text-color {
+  color: #808080;
+}
+
+.background-color {
+  background-color: #e9e5e3;
+}
+
+.grey-background-color {
+  background-color: #f0f0f0;
+}
+
+.dark-background-color {
+  background-color: #333031;
+}
+
+.dark-border-color {
+  border-color: #333031;
+  border-width: 0.3px;
+}
+
+.hover-background-color:hover {
+  background-color: #e9e5e3;
+}
+
+.hover-border-beige:hover {
+  border-color: #e9e5e3;
+}
+.rotate-90 {
+  transform: rotate(90deg);
+}
+
+.transition-transform {
+  transition: transform 0.2s ease-in-out;
+}
+
+.logo-hover:hover {
+  filter: invert(20%) sepia(10%) saturate(0%) hue-rotate(0deg) brightness(90%)
+    contrast(90%);
+}
+
+.fixed-bottom {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+}
+
+.truncate-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
+.hover-image:hover {
+  background-image: url('/src/assets/shopping_bag.svg');
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.img-hover {
+  pointer-events: auto;
+  transition: filter 0.3s ease;
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scale {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+@keyframes fill {
+  100% {
+    box-shadow: inset 0px 0px 0px 30px #ffffff00;
+  }
+}
+
+.hero-text {
+  text-shadow: 1px 1px 2px black;
+}

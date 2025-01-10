@@ -4,15 +4,323 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/src/style.css" />
+    <script src="/src/main.ts" type="module" defer></script>
     <title>WebshopG8-checkout</title>
   </head>
-  <body>
+  <body class="font-jost">
     <div id="checkout-app" class="w-full h-screen">
       <div class="grid grid-cols-4 grid-rows-10 h-screen">
-      <div class="col-span-5 bg-red-500 ">1</div>
-      <div class="col-span-5 row-span-8 row-start-2 bg-yellow-400">2 
+        <nav class="col-span-4 flex justify-between items-center p-4">
+          <div class="relative md:ml-6">
+            <div
+              class="flex mr-10 custom-text-color p-1 hover-background-color pl-2 pr-2"
+            >
+              <button
+                type="button"
+                id="product-button"
+                aria-haspopup="true"
+                class="relative z-10 text-base"
+              >
+                Products
+              </button>
+              <img
+                src="/src/assets/arrow_down.svg"
+                alt="arrow down"
+                class="w-3 ml-1 pt-0.5 transition-transform"
+                id="arrow-down"
+              />
+            </div>
+
+            <div
+              id="dropdown-menu"
+              class="origin-top-right absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden z-50"
+              role="menu"
+              aria-orientation="vertical"
+              aria-labelledby="product-button"
+            >
+              <div class="py-1">
+                <a
+                  id="all-products-btn"
+                  href="/products"
+                  class="block px-4 py-2 text-sm hover-background-color"
+                  role="menuitem"
+                  >All products</a
+                >
+                <a
+                  id="filter-btn-women"
+                  href="/products?category=women's%20clothing"
+                  class="block px-4 py-2 text-sm hover-background-color"
+                  role="menuitem"
+                  >Women's clothing</a
+                >
+                <a
+                  id="filter-btn-men"
+                  href="/products?category=men's%20clothing"
+                  class="block px-4 py-2 text-sm hover-background-color"
+                  role="menuitem"
+                  >Men's clothing</a
+                >
+              </div>
+            </div>
+          </div>
+          <a href="/index.html" class="mx-auto w-40"
+            ><img
+              src="/src/assets/LOGO_webshopG8_Black.svg"
+              alt="p"
+              class="logo-hover transition-transform"
+          /></a>
+          <button
+            class="text-center custom-text-color hover-background-color p-1"
+            id="cart-button"
+          >
+            <a href="#"
+              ><img
+                src="src/assets/shopping_bag.svg"
+                alt="Shopping cart"
+                class="w-6 mx-auto"
+            /></a>
+            <p class="text-xs md:text-sm">Shopping cart</p>
+          </button>
+          <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
+          <div
+            id="slideover"
+            class="side-panel flex flex-col items-center relative"
+          >
+            <button id="close-button" class="absolute top-2 right-2">✖</button>
+            <div class="flex items-center justify-between mt-5 w-full">
+              <h2 class="flex-grow text-center">Shopping cart</h2>
+            </div>
+            <hr class="border-t border-black w-full mt-5" />
+            <div id="cartElement-container" class="overflow-auto"></div>
+            <div class="flex flex-col gap-5 w-full items-center fixed-bottom">
+              <div class="flex flex-col w-full background-color">
+                <div
+                  id="totalPrice-container"
+                  class="flex justify-between w-full pl-4 pr-4 pt-4 font-bold"
+                ></div>
+                <button
+                  class="bg-customDark hover:bg-stone-900 text-white py-2 px-4 rounded mb-5 w-48 h-9 self-center mt-7"
+                  id="checkout-button"
+                >
+                  Go to checkout
+                </button>
+              </div>
+            </div>
+          </div>
+        </nav>
+        <div
+          class="col-span-5 row-span-8 row-start-2 bg-stone-100 flex justify-center overflow-y-scroll"
+        >
+          <div class="bg-stone-300 md:w-2/3 drop-shadow-lg h-max my-5">
+            <div class="flex items-center justify-center p-5">
+              <button
+                class="bg-customDark text-white px-2 mr-0.5 rounded-sm hover:bg-stone-900"
+                id="checkoutButton"
+              >
+                Checkout
+              </button>
+              <button
+                class="bg-customDark text-white px-2 rounded-sm hover:bg-stone-900"
+                id="orderHistoryButton"
+              >
+                Orderhistory
+              </button>
+            </div>
+            <div class="hidden" id="orderHistory">
+              <div
+                class="bg-stone-100 m-0 md:m-5 grid gap-4 grid-cols-7 font-jost"
+              >
+                <h2 class="mt-10 mb-5 ml-4 text-xl col-span-7">
+                  Order History
+                </h2>
+                <div class="w-full h-0.5 bg-stone-400 col-span-7"></div>
+                <div
+                  id="orderHistoryContainer"
+                  class="col-span-7 overflow-y-auto max-h-[800px]"
+                ></div>
+                <div class="w-full h-0.5 bg-stone-400 col-span-7"></div>
+              </div>
+            </div>
+
+            <div
+              class="bg-stone-100 m-0 md:m-5 grid gap-4 grid-cols-7"
+              id="checkout-summary"
+            >
+              <h2 class="mt-10 ml-5 mb-5 text-xl col-span-7 font-jost">
+                Order summary
+              </h2>
+              <div class="w-full h-0.5 dark-background-color col-span-7"></div>
+              <div
+                id="orderSummaryContainer"
+                class="col-span-7 font-jost"
+              ></div>
+            </div>
+
+            <div
+              class="bg-stone-100 m-0 md:m-5 p-0 md:p-5"
+              id="checkout-form-container"
+            >
+              <h2 class="mt-10 text-xl">Your information</h2>
+              <form id="checkoutForm" class="grid gap-4 m-[0.25rem] md:m-5">
+                <div class="grid grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    name="firstName"
+                    placeholder="First Name"
+                    class="p-3 w-full"
+                    required
+                  />
+                  <input
+                    type="text"
+                    name="lastName"
+                    placeholder="Last Name"
+                    class="p-3 w-full"
+                    required
+                  />
+                </div>
+                <input
+                  type="text"
+                  name="street"
+                  placeholder="Shipping street"
+                  class="p-3 w-full"
+                  required
+                />
+                <div class="grid grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    name="postCode"
+                    placeholder="Postcode"
+                    pattern="\d{5}"
+                    title="Postcode must be 5 digits"
+                    class="p-3 w-full"
+                    required
+                  />
+                  <input
+                    type="text"
+                    name="city"
+                    placeholder="City"
+                    class="p-3 w-full"
+                    required
+                  />
+                </div>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="E-mail"
+                  class="p-3 w-full"
+                  required
+                />
+                <input
+                  type="tel"
+                  name="phoneNumber"
+                  placeholder="Phone"
+                  pattern="^\+?[0-9\s\-]{7,15}$"
+                  title="Enter a valid phone number"
+                  class="p-3 w-full"
+                  required
+                />
+                <h2 class="mt-5 text-xl">Payment</h2>
+                <input
+                  type="number"
+                  name="cardNumber"
+                  placeholder="Card Number"
+                  class="p-3 w-full"
+                  required
+                />
+                <input
+                  type="text"
+                  name="cardHolderName"
+                  placeholder="Cardholder Name"
+                  class="p-3 w-full"
+                  required
+                />
+                <div class="grid grid-cols-3 gap-4">
+                  <select
+                    id="expMonth"
+                    name="expMonth"
+                    placeholder="Exp Month"
+                    class="p-3 w-full"
+                    required
+                  >
+                    <option value="" disabled selected>Exp Month</option>
+                    <option value="Jan">01 - Jan</option>
+                    <option value="Feb">02 - Feb</option>
+                    <option value="Mar">03 - Mar</option>
+                    <option value="Apr">04 - Apr</option>
+                    <option value="May">05 - May</option>
+                    <option value="Jun">06 - Jun</option>
+                    <option value="Jul">07 - Jul</option>
+                    <option value="Aug">08 - Aug</option>
+                    <option value="Sep">09 - Sep</option>
+                    <option value="Oct">10 - Oct</option>
+                    <option value="Nov">11 - Nov</option>
+                    <option value="Dec">12 - Dec</option>
+                  </select>
+                  <input
+                    type="number"
+                    name="expYear"
+                    placeholder="Exp Year"
+                    min="2024"
+                    max="2034"
+                    class="p-3 w-full"
+                    required
+                  />
+                  <input
+                    type="text"
+                    name="cardCode"
+                    placeholder="Card Code"
+                    pattern="\d{3}"
+                    inputmode="numeric"
+                    title="Card code must be 3 digits"
+                    class="p-3 w-full"
+                    required
+                  />
+                </div>
+                <input
+                  type="submit"
+                  value="Pay"
+                  class="bg-customDark text-white p-3 my-5 w-1/3 hover:bg-stone-900"
+                />
+              </form>
+            </div>
+          </div>
+        </div>
+        <footer
+          class="col-span-5 row-start-10 flex md:flex-row flex-col justify-around h-fit md:h-full"
+        >
+          <ul class="m-auto text-center">
+            <h3>Shop</h3>
+            <li class="text-sm">
+              <a
+                href="/products?category=men's%20clothing"
+                class="hover-background-color pl-1 pr-1"
+                >Men's clothing</a
+              >
+            </li>
+            <li class="text-sm">
+              <a
+                href="/products?category=women's%20clothing"
+                class="hover-background-color pl-1 pr-1"
+                >Women's clothing</a
+              >
+            </li>
+          </ul>
+          <ul class="m-auto text-center">
+            <h3>Contact</h3>
+            <li class="text-sm">email@email.com</li>
+            <li class="text-sm">
+              <a href="/checkout.html" class="hover-background-color pl-1 pr-1"
+                >Instagram</a
+              >
+            </li>
+          </ul>
+          <ul class="m-auto text-center">
+            <h3>Visit</h3>
+            <li class="text-sm">Adressvägen 1</li>
+            <li class="text-sm">123 45 Stockholm</li>
+          </ul>
+        </footer>
       </div>
-      <div class="col-span-5 row-start-10 bg-purple-500">3</div>
     </div>
   </body>
 </html>

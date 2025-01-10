@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -79,11 +79,11 @@
   cursor: pointer;
 }
 
-#small:checked ~ label[for="small"],
-#medium:checked ~ label[for="medium"],
-#large:checked ~ label[for="large"],
-#x-large:checked ~ label[for="x-large"],
-#xx-large:checked ~ label[for="xx-large"] {
+#small:checked ~ label[for='small'],
+#medium:checked ~ label[for='medium'],
+#large:checked ~ label[for='large'],
+#x-large:checked ~ label[for='x-large'],
+#xx-large:checked ~ label[for='xx-large'] {
   background: #e9e5e3;
   color: black;
 }
@@ -185,7 +185,7 @@
 }
 
 .hover-image:hover {
-  background-image: url("/src/assets/shopping_bag.svg");
+  background-image: url('/src/assets/shopping_bag.svg');
 }
 
 .pointer-events-none {
@@ -215,4 +215,8 @@
   100% {
     box-shadow: inset 0px 0px 0px 30px #ffffff00;
   }
+}
+
+.hero-text {
+  text-shadow: 1px 1px 2px black;
 }

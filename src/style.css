@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -79,13 +79,13 @@
   cursor: pointer;
 }
 
-#small:checked ~ label[for='small'],
-#medium:checked ~ label[for='medium'],
-#large:checked ~ label[for='large'],
-#x-large:checked ~ label[for='x-large'],
-#xx-large:checked ~ label[for='xx-large'] {
-  background: #999;
-  color: #fff;
+#small:checked ~ label[for="small"],
+#medium:checked ~ label[for="medium"],
+#large:checked ~ label[for="large"],
+#x-large:checked ~ label[for="x-large"],
+#xx-large:checked ~ label[for="xx-large"] {
+  background: #e9e5e3;
+  color: black;
 }
 
 .checkmark__circle {
@@ -145,7 +145,8 @@
 
 .dark-border-color {
   border-color: #333031;
-} 
+  border-width: 0.3px;
+}
 
 .hover-background-color:hover {
   background-color: #e9e5e3;
@@ -159,11 +160,12 @@
 }
 
 .transition-transform {
-  transition: transform 0.2s ease-in-out; 
+  transition: transform 0.2s ease-in-out;
 }
 
 .logo-hover:hover {
-  filter: invert(20%) sepia(10%) saturate(0%) hue-rotate(0deg) brightness(90%) contrast(90%);
+  filter: invert(20%) sepia(10%) saturate(0%) hue-rotate(0deg) brightness(90%)
+    contrast(90%);
 }
 
 .fixed-bottom {
@@ -183,7 +185,16 @@
 }
 
 .hover-image:hover {
-  background-image: url('/src/assets/shopping_bag.svg'); 
+  background-image: url("/src/assets/shopping_bag.svg");
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.img-hover {
+  pointer-events: auto;
+  transition: filter 0.3s ease;
 }
 
 @keyframes stroke {

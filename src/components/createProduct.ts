@@ -44,11 +44,11 @@ export const createProduct = (product: ProductItem[]) => {
   <div class="w-full flex justify-end mt-2">
    <div class="w-full pl-2">$${product.price || 'Price'}</div>
    <div class="mr-3">
-   <div class="border dark-border-color dark-background-color rounded-full p-2 hover-background-color hover-border-beige transition-transform">
+   <div class="border dark-border-color dark-background-color rounded-full p-2 hover-background-color pointer-events-none">
  <img
     src="/src/assets/shopping_bag-white.svg"
     alt="Shopping cart"
-    class=" w-8 h-6"
+    class=" w-8 h-6 img-hover"
     id="cart-icon"
   />
 </div>
